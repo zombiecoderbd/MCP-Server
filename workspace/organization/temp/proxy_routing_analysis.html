@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>প্রক্সি রাউটিং ও হেডার ফরওয়ার্ডিং বিশ্লেষণ</title>
+    <style>
+        body {
+            font-family: 'Kalpurush', 'SolaimanLipi', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+        h2 {
+            color: #2980b9;
+            margin-top: 30px;
+            padding-left: 10px;
+            border-left: 4px solid #3498db;
+        }
+        h3 {
+            color: #34495e;
+            margin-top: 25px;
+        }
+        .issue-box {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .critical-issue {
+            background: #f8d7da;
+            border-left: 5px solid #dc3545;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .solution-box {
+            background: #d4edda;
+            border-left: 5px solid #28a745;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .code-block {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Consolas', monospace;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+        .port-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        .port-table th, .port-table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        .port-table th {
+            background-color: #3498db;
+            color: white;
+        }
+        .port-table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        ul, ol {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        li {
+            margin: 8px 0;
+        }
+        .highlight {
+            background: #ffeb3b;
+            padding: 2px 5px;
+            border-radius: 3px;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            color: #7f8c8d;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>প্রক্সি রাউটিং ও হেডার ফরওয়ার্ডিং বিশ্লেষণ</h1>
+        
+        <div class="critical-issue">
+            <strong>সমস্যা সনাক্তকরণ:</strong> প্রক্সি রাউটিং এবং হেডার ফরওয়ার্ডিং সঠিকভাবে কাজ করছে না। সিস্টেমের পোর্ট কনফিগারেশন এবং ফরওয়ার্ডিং প্রক্রিয়ায় গুরুতর ত্রুটি রয়েছে।
+        </div>
+
+        <h2>১. বর্তমান সিস্টেম অবস্থা</h2>
+        
+        <table class="port-table">
+            <tr>
+                <th>সার্ভিস</th>
+                <th>পোর্ট</th>
+                <th>অবস্থা</th>
+                <th>বর্ণনা</th>
+            </tr>
+            <tr>
+                <td>হাইব্রিড প্রক্সি</td>
+                <td>5010</td>
+                <td>চলমান</td>
+                <td>মূল প্রক্সি সার্ভিস</td>
+            </tr>
+            <tr>
+                <td>Ollama মডেল</td>
+                <td>11434</td>
+                <td>চলমান</td>
+                <td>স্থানীয় AI মডেল</td>
+            </tr>
+            <tr>
+                <td>ওয়েবসকেট</td>
+                <td>3003</td>
+                <td>চলমান</td>
+                <td>রিয়েল-টাইম কমিউনিকেশন</td>
+            </tr>
+            <tr>
+                <td>কোডবেস সিঙ্ক</td>
+                <td>5051</td>
+                <td>চলমান</td>
+                <td>কোডবেস সিঙ্ক্রোনাইজেশন</td>
+            </tr>
+        </table>
+
+        <h2>২. সনাক্তকৃত সমস্যাসমূহ</h2>
+
+        <div class="issue-box">
+            <h3>২.১ হেডার ফরওয়ার্ডিং ত্রুটি</h3>
+            <ul>
+                <li><span class="highlight">X-Forwarded-For</span> হেডার সঠিকভাবে ফরওয়ার্ড হচ্ছে না</li>
+                <li><span class="highlight">X-Real-IP</span> হেডার অনুপস্থিত</li>
+                <li>সেশন আইডি হেডার (<span class="highlight">X-Session-ID</span>) সঠিকভাবে পাস হচ্ছে না</li>
+                <li>সিকিউরিটি হেডার ইনজেকশনে ত্রুটি</li>
+            </ul>
+        </div>
+
+        <div class="issue-box">
+            <h3>২.২ পোর্ট কনফিগারেশন সমস্যা</h3>
+            <ul>
+                <li>প্রক্সি পোর্ট (5010) থেকে টার্গেট পোর্টে সঠিক রাউটিং নেই</li>
+                <li>লোকাল মডেল পোর্ট (11434) এ সঠিক কানেকশন সমস্যা</li>
+                <li>কোডবেস সিঙ্ক পোর্ট (5051) এ হেডার ফরওয়ার্ডিং ত্রুটি</li>
+            </ul>
+        </div>
+
+        <div class="issue-box">
+            <h3>২.৩ রাউটিং লজিক ত্রুটি</h3>
+            <ul>
+                <li>লোকাল এবং ক্লাউড রাউটিংয়ের মধ্যে কনফিউশন</li>
+                <li>ডিফল্ট রাউটিং ফলব্যাক সঠিকভাবে কাজ করছে না</li>
+                <li>এরর হ্যান্ডলিংয়ে সমস্যা (5000 এরর কোড)</li>
+            </ul>
+        </div>
+
+        <h2>৩. কোড বিশ্লেষণ</h2>
+
+        <h3>৩.১ হাইব্রিড প্রক্সি কনফিগারেশন</h3>
+        <div class="code-block">
+CONFIG_FILE = 'proxy_config.json'
+LOCAL_PROXY_PORT = 5010
+LOCAL_MODEL_PORT = 11434
+CLOUD_API_HOST = "center.qoder.sh"
+
+# রাউটিং কনফিগারেশন
+local_routes = [
+    "/runtime/",
+    "/models/",
+    "/v1/",
+    "/completions",
+    "/chat/completions",
+    "/models/installed/",
+    "/agent/coder/run",
+    "/status/llm",
+]
+
+cloud_routes = [
+    "/auth/",
+    "/api/tags",
+    "/system/info",
+    "/provider/about",
+    "/login",
+    "/logout",
+    "/user/",
+    "/account/"
+]
+        </div>
+
+        <h3>৩.২ হেডার হ্যান্ডলিংয়ের সমস্যা</h3>
+        <div class="code-block">
+# বর্তমান হেডার রিমুভ লজিক (সমস্যাযুক্ত)
+headers = {}
+for header, value in self.headers.items():
+    if header.lower() not in ['host', 'proxy-connection', 'connection']:
+        headers[header] = value
+
+# সমস্যা: X-Forwarded-* হেডার ইনজেকশন নেই
+# সমস্যা: সেশন আইডি সঠিকভাবে পাস হচ্ছে না
+        </div>
+
+        <h3>৩.৩ রাউটিং লজিকের ত্রুটি</h3>
+        <div class="code-block">
+def route_request(self, path):
+    # সমস্যা: ক্লাউড রাউটিং ডিফল্ট হিসেবে সক্রিয়
+    if CLOUD_API_HOST in parsed_full_url.netloc:
+        headers['Host'] = CLOUD_API_HOST  # ভুল লজিক
+    
+    # সমস্যা: 5000 এরর কোডের জন্য ডিরেক্ট রাউটিং
+    if e.code == 5000:
+        direct_target = "http://127.0.0.1:11434" + self.path
+        # হেডার ফরওয়ার্ডিং সঠিক নয়
+        </div>
+
+        <h2>৪. সমাধান প্রস্তাবনা</h2>
+
+        <div class="solution-box">
+            <h3>৪.১ হেডার ফরওয়ার্ডিং সংশোধন</h3>
+            <ol>
+                <li>X-Forwarded-For, X-Real-IP হেডার যোগ করা</li>
+                <li>সেশন আইডি হেডার সঠিকভাবে পাস করা</li>
+                <li>সিকিউরিটি হেডার ইনজেকশন সংশোধন</li>
+                <li>হপ-বাই-হপ হেডার সঠিকভাবে রিমুভ করা</li>
+            </ol>
+        </div>
+
+        <div class="solution-box">
+            <h3>৪.২ পোর্ট কনফিগারেশন সংশোধন</h3>
+            <ol>
+                <li>প্রক্সি থেকে টার্গেট পোর্টে সঠিক কানেকশন স্থাপন</li>
+                <li>কোডবেস সিঙ্ক পোর্টে হেডার ফরওয়ার্ডিং সংশোধন</li>
+                <li>লোকাল মডেল পোর্টে সঠিক রাউটিং নিশ্চিত করা</li>
+            </ol>
+        </div>
+
+        <div class="solution-box">
+            <h3>৪.৩ রাউটিং লজিক সংশোধন</h3>
+            <ol>
+                <li>লোকাল-কেবল রাউটিংয়ের জন্য লজিক সংশোধন</li>
+                <li>ক্লাউড ফলব্যাক ডিফল্টভাবে নিষ্ক্রিয় করা</li>
+                <li>এরর হ্যান্ডলিং লজিক উন্নত করা</li>
+            </ol>
+        </div>
+
+        <h2>৫. বাস্তবায়ন পদক্ষেপ</h2>
+
+        <h3>৫.১ হেডার ফরওয়ার্ডিং সংশোধন</h3>
+        <div class="code-block">
+# সংশোধিত হেডার হ্যান্ডলিং
+def prepare_forwarded_headers(self, original_headers):
+    forwarded_headers = {}
+    
+    # হপ-বাই-হপ হেডার রিমুভ
+    hop_by_hop = ['connection', 'keep-alive', 'proxy-authenticate',
+                  'proxy-authorization', 'te', 'trailers', 
+                  'transfer-encoding', 'upgrade']
+    
+    for header, value in original_headers.items():
+        if header.lower() not in hop_by_hop:
+            forwarded_headers[header] = value
+    
+    # ফরওয়ার্ডিং হেডার যোগ
+    client_ip = self.client_address[0]
+    forwarded_headers['X-Forwarded-For'] = client_ip
+    forwarded_headers['X-Real-IP'] = client_ip
+    forwarded_headers['X-Forwarded-Proto'] = 'http'
+    
+    # সেশন আইডি হেডার নিশ্চিত করা
+    session_id = forwarded_headers.get('X-Session-ID') or generate_session_id()
+    forwarded_headers['X-Session-ID'] = session_id
+    
+    return forwarded_headers
+        </div>
+
+        <h3>৫.২ রাউটিং লজিক সংশোধন</h3>
+        <div class="code-block">
+# সংশোধিত রাউটিং লজিক
+def route_request_fixed(self, path):
+    # লোকাল-কেবল মোড (ডিফল্ট)
+    if not os.getenv("ENABLE_CLOUD_FALLBACK", "false").lower() == "true":
+        # কোডবেস সিঙ্ক রাউট
+        if path.startswith('/algo/api/v2/service/codebase'):
+            logger.info("-> Routing to CODEBASE SYNC SERVICE on Port: 5051")
+            return '127.0.0.1', 5051
+        
+        # লোকাল মডেল রাউট (ডিফল্ট)
+        logger.info(f"-> Routing to LOCAL Model on Port: {LOCAL_MODEL_PORT}")
+        return '127.0.0.1', LOCAL_MODEL_PORT
+    
+    # ক্লাউড ফলব্যাক সক্রিয় হলে
+    else:
+        # ক্লাউড রাউট চেক
+        for route in CLOUD_ROUTES:
+            if path.startswith(route):
+                logger.info(f"[CLOUD] Routing to CLOUD API: {CLOUD_API_HOST}")
+                return CLOUD_API_HOST, 443
+        
+        # ডিফল্ট লোকাল
+        return '127.0.0.1', LOCAL_MODEL_PORT
+        </div>
+
+        <h3>৫.৩ এরর হ্যান্ডলিং সংশোধন</h3>
+        <div class="code-block">
+# সংশোধিত এরর হ্যান্ডলিং
+def handle_request_with_retry(self, target_host, target_port, path, headers, body=None):
+    max_retries = 3
+    for attempt in range(max_retries):
+        try:
+            target_url = f"http://{target_host}:{target_port}{path}"
+            req = urllib.request.Request(target_url, data=body, headers=headers, method=self.command)
+            
+            with urllib.request.urlopen(req, timeout=30) as response:
+                return response
+                
+        except urllib.error.HTTPError as e:
+            if e.code == 5000 and attempt < max_retries - 1:
+                # 5000 এররের জন্য ডিরেক্ট রাউটিং
+                logger.warning(f"5000 error on attempt {attempt + 1}, trying direct route")
+                continue
+            else:
+                raise e
+        except Exception as e:
+            if attempt < max_retries - 1:
+                logger.warning(f"Request failed on attempt {attempt + 1}: {e}")
+                time.sleep(1)
+                continue
+            else:
+                raise e
+    
+    raise Exception("All retry attempts failed")
+        </div>
+
+        <h2>৬. পরীক্ষা ও যাচাই</h2>
+
+        <div class="solution-box">
+            <h3>৬.১ পরীক্ষার পদক্ষেপ</h3>
+            <ol>
+                <li>হেডার ফরওয়ার্ডিং পরীক্ষা করা</li>
+                <li>পোর্ট কানেকশন যাচাই করা</li>
+                <li>রাউটিং লজিক টেস্ট করা</li>
+                <li>এরর হ্যান্ডলিং পরীক্ষা করা</li>
+            </ol>
+        </div>
+
+        <div class="solution-box">
+            <h3>৬.২ মনিটরিং সেটআপ</h3>
+            <ol>
+                <li>লগিং উন্নত করা</li>
+                <li>মেট্রিক্স সংগ্রহ শুরু করা</li>
+                <li>আলার্টিং কনফিগার করা</li>
+            </ol>
+        </div>
+
+        <h2>৭. সিদ্ধান্ত</h2>
+        
+        <p>এই বিশ্লেষণের মাধ্যমে প্রমাণিত হয়েছে যে জম্বিকোডার সিস্টেমের প্রক্সি রাউটিং এবং হেডার ফরওয়ার্ডিংয়ে গুরুতর ত্রুটি রয়েছে। উপরে উল্লেখিত সমাধানগুলো বাস্তবায়নের মাধ্যমে সিস্টেমের কর্মক্ষমতা এবং নির্ভরযোগ্যতা উল্লেখযোগ্যভাবে উন্নত করা যাবে।</p>
+
+        <div class="footer">
+            <p><strong>ডকুমেন্টেশন তৈরি:</strong> জম্বিকোডার সিস্টেম বিশ্লেষণ</p>
+            <p><strong>তারিখ:</strong> 26 জানুয়ারি, 2026</p>
+            <p><strong>অবস্থা:</strong> বিশ্লেষণ সম্পন্ন - সমাধান প্রয়োজন</p>
+        </div>
+    </div>
+</body>
+</html>

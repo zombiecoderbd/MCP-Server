@@ -1408,3 +1408,103 @@
 {"error":"this.db.run is not a function","level":"error","message":"Failed to cleanup old performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:25:57.034Z"}
 {"error":"this.db.run is not a function","level":"error","message":"Failed to store performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:26:02.033Z"}
 {"error":"this.db.run is not a function","level":"error","message":"Failed to cleanup old performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:26:02.033Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to store performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:26:07.033Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to cleanup old performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:26:07.034Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to store performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:26:12.033Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to cleanup old performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:26:12.035Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to store performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:26:17.034Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to cleanup old performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:26:17.034Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to store performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:26:22.034Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to cleanup old performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:26:22.035Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to store performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:26:27.035Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to cleanup old performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:26:27.036Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to store performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:26:32.035Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to cleanup old performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:26:32.035Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to store performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:26:37.035Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to cleanup old performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:26:37.035Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to store performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:26:42.035Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to cleanup old performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:26:42.036Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to store performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:26:47.036Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to cleanup old performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:26:47.036Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to store performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:26:52.036Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to cleanup old performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:26:52.036Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to store performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:26:57.035Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to cleanup old performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:26:57.036Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to store performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:27:02.036Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to cleanup old performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:27:02.036Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to store performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:27:07.036Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to cleanup old performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:27:07.036Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to store performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:27:12.037Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to cleanup old performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:27:12.037Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to store performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:27:17.037Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to cleanup old performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:27:17.038Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to store performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:27:22.037Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to cleanup old performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:27:22.038Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to store performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:27:27.038Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to cleanup old performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:27:27.038Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to store performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:27:32.038Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to cleanup old performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:27:32.038Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to store performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:27:37.038Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to cleanup old performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:27:37.038Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to store performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:27:42.038Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to cleanup old performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:27:42.039Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to store performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:27:47.039Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to cleanup old performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:27:47.039Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to store performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:27:52.039Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to cleanup old performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:27:52.040Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to store performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:27:57.040Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to cleanup old performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:27:57.040Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to store performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:28:02.040Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to cleanup old performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:28:02.041Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to store performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:28:07.041Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to cleanup old performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:28:07.041Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to store performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:28:12.040Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to cleanup old performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:28:12.041Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to store performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:28:17.041Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to cleanup old performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:28:17.041Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to store performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:28:22.041Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to cleanup old performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:28:22.043Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to store performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:28:27.042Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to cleanup old performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:28:27.042Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to store performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:28:32.042Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to cleanup old performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:28:32.043Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to store performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:28:37.044Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to cleanup old performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:28:37.044Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to store performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:28:42.044Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to cleanup old performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:28:42.045Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to store performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:28:47.046Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to cleanup old performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:28:47.047Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to store performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:28:52.046Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to cleanup old performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:28:52.047Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to store performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:28:57.048Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to cleanup old performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:28:57.049Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to store performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:29:02.049Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to cleanup old performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:29:02.050Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to store performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:29:07.050Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to cleanup old performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:29:07.050Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to store performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:29:12.050Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to cleanup old performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:29:12.051Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to store performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:29:17.051Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to cleanup old performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:29:17.051Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to store performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:29:22.051Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to cleanup old performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:29:22.053Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to store performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:29:27.051Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to cleanup old performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:29:27.052Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to store performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:29:32.052Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to cleanup old performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:29:32.053Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to store performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:29:37.054Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to cleanup old performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:29:37.055Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to store performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:29:42.055Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to cleanup old performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:29:42.055Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to store performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:29:47.056Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to cleanup old performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:29:47.057Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to store performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:29:52.056Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to cleanup old performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:29:52.057Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to store performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:29:57.056Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to cleanup old performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:29:57.057Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to store performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:30:02.057Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to cleanup old performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:30:02.058Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to store performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:30:07.057Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to cleanup old performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:30:07.058Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to store performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:30:12.058Z"}
+{"error":"this.db.run is not a function","level":"error","message":"Failed to cleanup old performance metrics","service":"zombiecoder-mcp-server","timestamp":"2026-01-30T00:30:12.058Z"}

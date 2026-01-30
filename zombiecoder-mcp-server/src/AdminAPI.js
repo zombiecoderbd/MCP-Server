@@ -636,25 +636,47 @@ class AdminAPI {
                 const agentId = req.query.agentId;
                 const hours = parseInt(req.query.hours) || 24;
                 
+                // Debug logging
+                console.log('Performance API called with agentId:', agentId, 'hours:', hours);
+                
+                // Check if agents exist
+                const allAgents = await this.db.all('SELECT id, name FROM agents');
+                console.log('Available agents:', allAgents);
+                
                 let metrics;
                 if (agentId) {
                     // Get specific agent metrics
+                    console.log('Querying for specific agent:', agentId);
                     metrics = await this.db.all(
                         'SELECT * FROM agent_performance_metrics WHERE agent_id = ? AND timestamp > datetime(?, ?) ORDER BY timestamp DESC',
                         [agentId, 'now', `-${hours} hours`]
                     );
+                    console.log('Specific agent metrics found:', metrics.length);
                 } else {
                     // Get all agents metrics
-                    metrics = await this.db.all(
-                        'SELECT apm.*, a.name as agent_name FROM agent_performance_metrics apm JOIN agents a ON apm.agent_id = a.id WHERE apm.timestamp > datetime(?, ?) ORDER BY apm.timestamp DESC',
-                        ['now', `-${hours} hours`]
-                    );
+                    console.log('Querying for all agents metrics');
+                    try {
+                        metrics = await this.db.all(
+                            'SELECT apm.*, a.name as agent_name FROM agent_performance_metrics apm JOIN agents a ON apm.agent_id = a.id WHERE apm.timestamp > datetime(?, ?) ORDER BY apm.timestamp DESC',
+                            ['now', `-${hours} hours`]
+                        );
+                        console.log('All agents metrics found:', metrics.length);
+                    } catch (joinError) {
+                        console.log('Join query failed, trying simple query:', joinError.message);
+                        // Fallback to simple query without join
+                        metrics = await this.db.all(
+                            'SELECT * FROM agent_performance_metrics WHERE timestamp > datetime(?, ?) ORDER BY timestamp DESC',
+                            ['now', `-${hours} hours`]
+                        );
+                        console.log('Simple query results:', metrics.length);
+                    }
                 }
                 
                 res.json(metrics);
             } catch (error) {
+                console.error('Performance API Error:', error);
                 await this.logger.error('Failed to get performance metrics', { error: error.message });
-                res.status(500).json({ error: 'Failed to retrieve performance metrics' });
+                res.status(500).json({ error: 'Failed to retrieve performance metrics: ' + error.message });
             }
         });
 

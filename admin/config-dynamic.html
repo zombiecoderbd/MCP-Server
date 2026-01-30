@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Configuration | ZombieCoder MCP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="./public/style.css">
+    <link rel="stylesheet" href="../public/main.css">
+</head>
+<body>
+    <aside>
+        <div class="p-6 flex items-center gap-3">
+            <div class="w-10 h-10 bg-blue-600 rounded flex items-center justify-center">
+                <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+            </div>
+            <h1 class="text-xl font-bold tracking-tight">Zombie<span class="text-blue-500">Coder</span></h1>
+        </div>
+               <nav class="flex-1 mt-4">
+            <a href="index.html" class="nav-link active">Overview</a>
+            <a href="dashboard.html" class="nav-link">Dashboard Graphs</a>
+            <a href="connections-dynamic.html" class="nav-link">Connections</a>
+            <a href="logs-realtime.html" class="nav-link">Audit Logs</a>
+            <a href="agents.html" class="nav-link">Agents</a>
+            <a href="config-dynamic.html" class="nav-link">ACP Config</a>
+        </nav>
+
+    </aside>
+
+    <main>
+        <header>
+            <div class="text-sm font-medium text-gray-500">Administration / <span class="text-white">Configuration</span></div>
+        </header>
+
+        <section class="mt-8 space-y-6">
+            <div class="flex justify-between items-center">
+                <div>
+                    <h2 class="text-2xl font-bold font-orbitron italic">Admin Configuration</h2>
+                    <p class="text-gray-500 text-sm italic">Manage server settings and preferences</p>
+                </div>
+                <div class="flex gap-3">
+                    <button id="saveAllBtn" class="btn-primary">SAVE ALL CHANGES</button>
+                    <button id="resetBtn" class="bg-gray-600 hover:bg-gray-700 px-4 py-2 rounded text-sm">RESET TO DEFAULTS</button>
+                </div>
+            </div>
+
+            <!-- Configuration Sections -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- General Settings -->
+                <div class="card">
+                    <h3 class="font-bold text-gray-200 mb-4 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                        General Settings
+                    </h3>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Server Name</label>
+                            <input type="text" id="mcp_server_name" class="w-full bg-gray-900 border border-gray-800 px-3 py-2 rounded text-sm" placeholder="ZombieCoder MCP Server">
+                            <p class="text-xs text-gray-500 mt-1">Display name for the MCP server</p>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Tagline</label>
+                            <input type="text" id="tagline" class="w-full bg-gray-900 border border-gray-800 px-3 py-2 rounded text-sm" placeholder="যেখানে কোড ও কথা বলে">
+                            <p class="text-xs text-gray-500 mt-1">Server tagline/message</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Logging Settings -->
+                <div class="card">
+                    <h3 class="font-bold text-gray-200 mb-4 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                        </svg>
+                        Logging Settings
+                    </h3>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300">Enable Real-time Logging</label>
+                                <p class="text-xs text-gray-500 mt-1">Log all MCP operations to database</p>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" id="logging_enabled" class="sr-only peer">
+                                <div class="w-11 h-6 bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-green-600"></div>
+                            </label>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Max Log Entries</label>
+                            <input type="number" id="max_log_entries" class="w-full bg-gray-900 border border-gray-800 px-3 py-2 rounded text-sm" min="100" max="100000" placeholder="10000">
+                            <p class="text-xs text-gray-500 mt-1">Maximum number of log entries to retain</p>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Auto Cleanup (Days)</label>
+                            <input type="number" id="auto_cleanup_days" class="w-full bg-gray-900 border border-gray-800 px-3 py-2 rounded text-sm" min="1" max="365" placeholder="30">
+                            <p class="text-xs text-gray-500 mt-1">Days after which old logs are automatically cleaned up</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Performance Settings -->
+                <div class="card">
+                    <h3 class="font-bold text-gray-200 mb-4 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-yellow-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                        Performance Settings
+                    </h3>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Admin API Port</label>
+                            <input type="number" id="admin_port" class="w-full bg-gray-900 border border-gray-800 px-3 py-2 rounded text-sm" min="1024" max="65535" placeholder="3001">
+                            <p class="text-xs text-gray-500 mt-1">Port for admin API server</p>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Request Timeout (ms)</label>
+                            <input type="number" id="request_timeout" class="w-full bg-gray-900 border border-gray-800 px-3 py-2 rounded text-sm" min="1000" max="60000" placeholder="30000">
+                            <p class="text-xs text-gray-500 mt-1">Timeout for MCP requests</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Security Settings -->
+                <div class="card">
+                    <h3 class="font-bold text-gray-200 mb-4 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                        </svg>
+                        Security Settings
+                    </h3>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300">Require Authentication</label>
+                                <p class="text-xs text-gray-500 mt-1">Require login for admin panel access</p>
+                            </div>
+                            <label class="relative inline-flex items-center cursor-pointer">
+                                <input type="checkbox" id="require_auth" class="sr-only peer">
+                                <div class="w-11 h-6 bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-green-600"></div>
+                            </label>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Allowed IPs</label>
+                            <textarea id="allowed_ips" class="w-full bg-gray-900 border border-gray-800 px-3 py-2 rounded text-sm" rows="3" placeholder="127.0.0.1&#10;192.168.1.0/24"></textarea>
+                            <p class="text-xs text-gray-500 mt-1">Comma-separated list of allowed IP addresses</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Current Settings Display -->
+            <div class="card">
+                <h3 class="font-bold text-gray-200 mb-4">Current Configuration</h3>
+                <div class="bg-gray-900/50 rounded p-4">
+                    <pre id="currentSettings" class="text-sm text-gray-300 overflow-x-auto">Loading current settings...</pre>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex justify-end gap-3">
+                <button id="testConnectionBtn" class="bg-indigo-600 hover:bg-indigo-700 px-4 py-2 rounded text-sm">
+                    TEST CONNECTION
+                </button>
+                <button id="restartServerBtn" class="bg-orange-600 hover:bg-orange-700 px-4 py-2 rounded text-sm">
+                    RESTART SERVER
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const API_BASE = 'http://localhost:3002/api';
+        let currentSettings = {};
+
+        document.addEventListener('DOMContentLoaded', function() {
+            setupEventListeners();
+            loadCurrentSettings();
+        });
+
+        function setupEventListeners() {
+            document.getElementById('saveAllBtn').addEventListener('click', saveAllSettings);
+            document.getElementById('resetBtn').addEventListener('click', resetToDefaults);
+            document.getElementById('testConnectionBtn').addEventListener('click', testConnection);
+            document.getElementById('restartServerBtn').addEventListener('click', restartServer);
+        }
+
+        async function loadCurrentSettings() {
+            try {
+                const response = await fetch(`${API_BASE}/settings`);
+                const settings = await response.json();
+                currentSettings = settings;
+                
+                // Populate form fields
+                Object.keys(settings).forEach(key => {
+                    const element = document.getElementById(key);
+                    if (element) {
+                        if (element.type === 'checkbox') {
+                            element.checked = settings[key] === 'true';
+                        } else {
+                            element.value = settings[key];
+                        }
+                    }
+                });
+                
+                // Update current settings display
+                document.getElementById('currentSettings').textContent = JSON.stringify(settings, null, 2);
+                
+            } catch (error) {
+                console.error('Failed to load settings:', error);
+                document.getElementById('currentSettings').textContent = 'Failed to load settings: ' + error.message;
+            }
+        }
+
+        async function saveAllSettings() {
+            try {
+                const settingsToUpdate = {};
+                
+                // Collect all form values
+                document.querySelectorAll('input, textarea, select').forEach(element => {
+                    if (element.id && !element.id.endsWith('Btn')) {
+                        if (element.type === 'checkbox') {
+                            settingsToUpdate[element.id] = element.checked.toString();
+                        } else if (element.value) {
+                            settingsToUpdate[element.id] = element.value;
+                        }
+                    }
+                });
+                
+                // Save each setting
+                const promises = Object.entries(settingsToUpdate).map(([key, value]) => {
+                    return fetch(`${API_BASE}/settings`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            key: key,
+                            value: value,
+                            description: `Updated via admin panel`
+                        })
+                    });
+                });
+                
+                await Promise.all(promises);
+                
+                // Reload settings to confirm
+                await loadCurrentSettings();
+                
+                alert('Settings saved successfully!');
+                
+            } catch (error) {
+                console.error('Failed to save settings:', error);
+                alert('Failed to save settings: ' + error.message);
+            }
+        }
+
+        async function resetToDefaults() {
+            if (!confirm('Are you sure you want to reset all settings to defaults?')) {
+                return;
+            }
+            
+            try {
+                // Reset to default values
+                const defaultSettings = {
+                    'mcp_server_name': 'ZombieCoder MCP Server',
+                    'tagline': 'যেখানে কোড ও কথা বলে',
+                    'logging_enabled': 'true',
+                    'max_log_entries': '10000',
+                    'auto_cleanup_days': '30',
+                    'admin_port': '3001',
+                    'request_timeout': '30000',
+                    'require_auth': 'false'
+                };
+                
+                const promises = Object.entries(defaultSettings).map(([key, value]) => {
+                    return fetch(`${API_BASE}/settings`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            key: key,
+                            value: value,
+                            description: `Reset to default`
+                        })
+                    });
+                });
+                
+                await Promise.all(promises);
+                await loadCurrentSettings();
+                
+                alert('Settings reset to defaults!');
+                
+            } catch (error) {
+                console.error('Failed to reset settings:', error);
+                alert('Failed to reset settings: ' + error.message);
+            }
+        }
+
+        async function testConnection() {
+            try {
+                const response = await fetch(`${API_BASE}/health`);
+                const data = await response.json();
+                
+                if (data.status === 'ok') {
+                    alert('Connection successful!\nServer is running and responding.');
+                } else {
+                    alert('Connection test failed: ' + JSON.stringify(data));
+                }
+            } catch (error) {
+                alert('Connection test failed: ' + error.message);
+            }
+        }
+
+        async function restartServer() {
+            if (!confirm('Are you sure you want to restart the server? This will temporarily interrupt service.')) {
+                return;
+            }
+            
+            alert('Server restart functionality would be implemented here.\nIn a production environment, this would trigger a graceful restart.');
+        }
+    </script>
+</body>
+</html>

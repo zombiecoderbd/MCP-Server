@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agents | ZombieCoder MCP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="./public/style.css">
+    <link rel="stylesheet" href="../public/main.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <aside>
+        <div class="p-6 flex items-center gap-3">
+            <div class="w-10 h-10 bg-blue-600 rounded flex items-center justify-center">
+                <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+            </div>
+            <h1 class="text-xl font-bold tracking-tight">Zombie<span class="text-blue-500">Coder</span></h1>
+        </div>
+        <nav class="flex-1 mt-4">
+            <a href="index.html" class="nav-link">Overview</a>
+            <a href="dashboard.html" class="nav-link">Dashboard Graphs</a>
+            <a href="connections-dynamic.html" class="nav-link">Connections</a>
+            <a href="logs-realtime.html" class="nav-link">Audit Logs</a>
+            <a href="agents.html" class="nav-link active">Agents</a>
+            <a href="agent-testing.html" class="nav-link">Agent Testing</a>
+            <a href="config-dynamic.html" class="nav-link">ACP Config</a>
+        </nav>
+    </aside>
+
+    <main>
+        <header>
+            <div class="text-sm font-medium text-gray-500">Management / <span class="text-white">Agents</span></div>
+        </header>
+
+        <section class="mt-8 space-y-6">
+            <div class="flex justify-between items-center">
+                <div>
+                    <h2 class="text-2xl font-bold font-orbitron italic">Agent Management</h2>
+                    <p class="text-gray-500 text-sm italic">Monitor and configure AI agents</p>
+                </div>
+                <div class="flex gap-3">
+                    <button id="refreshBtn" class="btn-primary">REFRESH</button>
+                    <button id="addAgentBtn" class="bg-green-600 hover:bg-green-700 px-4 py-2 rounded text-sm">ADD AGENT</button>
+                    <button id="exportBtn" class="bg-purple-600 hover:bg-purple-700 px-4 py-2 rounded text-sm">EXPORT</button>
+                </div>
+            </div>
+
+            <!-- Agent Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-6">
+                <div class="card">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <div class="text-3xl font-bold text-blue-400" id="totalAgents">0</div>
+                            <div class="text-sm text-gray-400">Total Agents</div>
+                        </div>
+                        <div class="w-12 h-12 bg-blue-900/30 rounded-full flex items-center justify-center">
+                            <svg class="w-6 h-6 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <div class="text-3xl font-bold text-green-400" id="activeAgents">0</div>
+                            <div class="text-sm text-gray-400">Active Agents</div>
+                        </div>
+                        <div class="w-12 h-12 bg-green-900/30 rounded-full flex items-center justify-center">
+                            <svg class="w-6 h-6 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <div class="text-3xl font-bold text-yellow-400" id="recentExecutions">0</div>
+                            <div class="text-sm text-gray-400">Recent Executions</div>
+                        </div>
+                        <div class="w-12 h-12 bg-yellow-900/30 rounded-full flex items-center justify-center">
+                            <svg class="w-6 h-6 text-yellow-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <div class="text-3xl font-bold text-purple-400" id="agentTypes">0</div>
+                            <div class="text-sm text-gray-400">Agent Types</div>
+                        </div>
+                        <div class="w-12 h-12 bg-purple-900/30 rounded-full flex items-center justify-center">
+                            <svg class="w-6 h-6 text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 20l4-16m2 16l4-16M6 9h14M4 15h14" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <div class="text-3xl font-bold text-red-400" id="runtimeActive">0</div>
+                            <div class="text-sm text-gray-400">Runtime Active</div>
+                        </div>
+                        <div class="w-12 h-12 bg-red-900/30 rounded-full flex items-center justify-center">
+                            <svg class="w-6 h-6 text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Agent Management Section -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Agent List -->
+                <div class="lg:col-span-2 card">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-bold text-gray-200">Registered Agents</h3>
+                        <div class="flex gap-2">
+                            <select id="agentFilter" class="bg-gray-700 text-white rounded px-3 py-1 text-sm">
+                                <option value="">All Types</option>
+                                <option value="langchain">LangChain</option>
+                                <option value="custom">Custom</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full">
+                            <thead>
+                                <tr class="border-b border-gray-800">
+                                    <th class="text-left py-3 px-4 text-xs font-semibold text-gray-400 uppercase">Name</th>
+                                    <th class="text-left py-3 px-4 text-xs font-semibold text-gray-400 uppercase">Type</th>
+                                    <th class="text-left py-3 px-4 text-xs font-semibold text-gray-400 uppercase">Model</th>
+                                    <th class="text-left py-3 px-4 text-xs font-semibold text-gray-400 uppercase">Status</th>
+                                    <th class="text-left py-3 px-4 text-xs font-semibold text-gray-400 uppercase">Requests</th>
+                                    <th class="text-left py-3 px-4 text-xs font-semibold text-gray-400 uppercase">Created</th>
+                                    <th class="text-left py-3 px-4 text-xs font-semibold text-gray-400 uppercase">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="agentsTableBody">
+                                <!-- Agents will be populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Agent Details Panel -->
+                <div class="card">
+                    <h3 class="font-bold text-gray-200 mb-4">Agent Details</h3>
+                    <div id="agentDetails" class="text-sm text-gray-300">
+                        <p class="text-center py-8 text-gray-500">Select an agent to view details</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Real-time Agent Activity Monitor -->
+            <div class="card">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="font-bold text-gray-200">Real-time Agent Activity</h3>
+                    <div class="flex gap-2">
+                        <span id="activityStatus" class="px-3 py-1 rounded-full text-xs font-medium bg-gray-700 text-gray-300">Monitoring...</span>
+                    </div>
+                </div>
+                
+                <div id="realtimeActivity" class="space-y-3 max-h-64 overflow-y-auto">
+                    <div class="text-center py-8 text-gray-500">
+                        No active agent activity
+                    </div>
+                </div>
+            </div>
+
+            <!-- Agent Executions -->
+            <div class="card">
+                <h3 class="font-bold text-gray-200 mb-4">Recent Agent Executions</h3>
+                
+                <div class="overflow-x-auto">
+                    <table class="min-w-full">
+                        <thead>
+                            <tr class="border-b border-gray-800">
+                                <th class="text-left py-3 px-4 text-xs font-semibold text-gray-400 uppercase">Agent</th>
+                                <th class="text-left py-3 px-4 text-xs font-semibold text-gray-400 uppercase">Status</th>
+                                <th class="text-left py-3 px-4 text-xs font-semibold text-gray-400 uppercase">Start Time</th>
+                                <th class="text-left py-3 px-4 text-xs font-semibold text-gray-400 uppercase">Duration</th>
+                                <th class="text-left py-3 px-4 text-xs font-semibold text-gray-400 uppercase">Details</th>
+                            </tr>
+                        </thead>
+                        <tbody id="executionsTableBody">
+                            <!-- Executions will be populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Add/Edit Agent Modal -->
+    <div id="agentModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50">
+        <div class="bg-gray-800 rounded-lg p-6 w-full max-w-md mx-4">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-bold text-white" id="modalTitle">Add New Agent</h3>
+                <button id="closeModalBtn" class="text-gray-400 hover:text-white">&times;</button>
+            </div>
+            
+            <form id="agentForm">
+                <div class="mb-4">
+                    <label class="block text-gray-300 text-sm font-bold mb-2" for="agentName">Agent Name</label>
+                    <input type="text" id="agentName" class="w-full bg-gray-700 text-white rounded px-3 py-2" required>
+                </div>
+                
+                <div class="mb-4">
+                    <label class="block text-gray-300 text-sm font-bold mb-2" for="agentType">Agent Type</label>
+                    <select id="agentType" class="w-full bg-gray-700 text-white rounded px-3 py-2" required>
+                        <option value="langchain">LangChain</option>
+                        <option value="custom">Custom</option>
+                    </select>
+                </div>
+                
+                <div class="mb-4">
+                    <label class="block text-gray-300 text-sm font-bold mb-2" for="agentDescription">Description</label>
+                    <textarea id="agentDescription" class="w-full bg-gray-700 text-white rounded px-3 py-2" rows="3"></textarea>
+                </div>
+                
+                <div class="flex justify-end gap-3 mt-6">
+                    <button type="button" id="cancelAgentBtn" class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded">Cancel</button>
+                    <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded">Save Agent</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:3002/api';
+        
+        // WebSocket connection
+        let ws = null;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            setupEventListeners();
+            loadAgentData();
+            setupWebSocket();
+            
+            // Auto-refresh every 10 seconds
+            setInterval(loadAgentData, 10000);
+        });
+
+        function setupEventListeners() {
+            document.getElementById('refreshBtn').addEventListener('click', loadAgentData);
+            document.getElementById('addAgentBtn').addEventListener('click', showAddAgentModal);
+            document.getElementById('closeModalBtn').addEventListener('click', hideAgentModal);
+            document.getElementById('cancelAgentBtn').addEventListener('click', hideAgentModal);
+            document.getElementById('agentForm').addEventListener('submit', saveAgent);
+            document.getElementById('agentFilter').addEventListener('change', loadAgentData);
+        }
+
+        async function loadAgentData() {
+            try {
+                // Load agents
+                const agentsResponse = await fetch(`${API_BASE}/agents`);
+                const agents = await agentsResponse.json();
+                
+                // Load recent executions
+                const executionsResponse = await fetch(`${API_BASE}/agents/executions/recent?limit=10`);
+                const executions = await executionsResponse.json();
+                
+                // Load runtime activity
+                const activityResponse = await fetch(`${API_BASE}/agents/runtime/activity`);
+                const activity = await activityResponse.json().catch(() => ({}));
+                
+                updateStats(agents, executions, activity);
+                renderAgents(agents);
+                renderExecutions(executions);
+                renderRealtimeActivity(activity);
+                
+            } catch (error) {
+                console.error('Failed to load agent data:', error);
+                showToast('Failed to load agent data', 'error');
+            }
+        }
+
+        function updateStats(agents, executions, activity = {}) {
+            document.getElementById('totalAgents').textContent = agents.length;
+            
+            const activeAgents = agents.filter(agent => agent.is_active).length;
+            document.getElementById('activeAgents').textContent = activeAgents;
+            
+            document.getElementById('recentExecutions').textContent = executions.length;
+            
+            // Count unique agent types
+            const uniqueTypes = [...new Set(agents.map(agent => agent.type))];
+            document.getElementById('agentTypes').textContent = uniqueTypes.length;
+            
+            // Runtime active agents
+            const runtimeActive = activity.active_count || 0;
+            document.getElementById('runtimeActive').textContent = runtimeActive;
+            
+            // Update activity status
+            const statusElement = document.getElementById('activityStatus');
+            if (runtimeActive > 0) {
+                statusElement.textContent = `${runtimeActive} agent(s) active`;
+                statusElement.className = 'px-3 py-1 rounded-full text-xs font-medium bg-green-900/50 text-green-300';
+            } else {
+                statusElement.textContent = 'Monitoring...';
+                statusElement.className = 'px-3 py-1 rounded-full text-xs font-medium bg-gray-700 text-gray-300';
+            }
+        }
+
+        function renderAgents(agents) {
+            const filter = document.getElementById('agentFilter').value;
+            const filteredAgents = filter ? agents.filter(agent => agent.type === filter) : agents;
+            
+            const tbody = document.getElementById('agentsTableBody');
+            
+            if (filteredAgents.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="py-8 text-center text-gray-500">
+                            No agents found
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            tbody.innerHTML = filteredAgents.map(agent => {
+                const statusClass = agent.is_active ? 'bg-green-900/50 text-green-300' : 'bg-gray-900/50 text-gray-300';
+                const config = JSON.parse(agent.config || '{}');
+                const model = config.model || 'GPT-4';
+                const requestCount = config.requests_handled || 0;
+                
+                return `
+                    <tr class="border-b border-gray-800 hover:bg-gray-800/50 transition-colors cursor-pointer" onclick="selectAgent(${agent.id})">
+                        <td class="py-3 px-4 text-sm text-gray-300">${agent.name}</td>
+                        <td class="py-3 px-4">
+                            <span class="px-2 py-1 rounded text-xs font-medium bg-blue-900/50 text-blue-300">
+                                ${agent.type}
+                            </span>
+                        </td>
+                        <td class="py-3 px-4 text-sm text-gray-300">${model}</td>
+                        <td class="py-3 px-4">
+                            <span class="px-2 py-1 rounded text-xs font-medium ${statusClass}">
+                                ${agent.is_active ? 'Active' : 'Inactive'}
+                            </span>
+                        </td>
+                        <td class="py-3 px-4 text-sm text-gray-300">${requestCount}</td>
+                        <td class="py-3 px-4 text-sm text-gray-300">${new Date(agent.created_at).toLocaleDateString()}</td>
+                        <td class="py-3 px-4">
+                            <button class="text-blue-400 hover:text-blue-300 text-sm mr-2" onclick="event.stopPropagation(); editAgent(${agent.id});">Edit</button>
+                            <button class="text-red-400 hover:text-red-300 text-sm" onclick="event.stopPropagation(); deleteAgent(${agent.id});">Delete</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function renderRealtimeActivity(activity) {
+            const container = document.getElementById('realtimeActivity');
+            
+            if (!activity || !activity.recent_activities || activity.recent_activities.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-8 text-gray-500">
+                        No active agent activity
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = activity.recent_activities.map(item => {
+                const timeAgo = Math.floor((Date.now() - new Date(item.timestamp).getTime()) / 1000);
+                const timeText = timeAgo < 60 ? `${timeAgo}s ago` : 
+                               timeAgo < 3600 ? `${Math.floor(timeAgo/60)}m ago` : 
+                               `${Math.floor(timeAgo/3600)}h ago`;
+                
+                return `
+                    <div class="p-3 bg-gray-800/50 rounded border-l-4 border-blue-500">
+                        <div class="flex justify-between items-start">
+                            <div class="flex-1">
+                                <div class="font-medium text-blue-400">${item.agent_name}</div>
+                                <div class="text-sm text-gray-300 mt-1">${item.action}</div>
+                                <div class="text-xs text-gray-500 mt-1">Model: ${item.model || 'GPT-4'}</div>
+                                <div class="text-xs text-gray-500">Duration: ${item.duration || '0'}ms</div>
+                            </div>
+                            <div class="text-xs text-gray-400">${timeText}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderExecutions(executions) {
+            const tbody = document.getElementById('executionsTableBody');
+            
+            if (executions.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="py-8 text-center text-gray-500">
+                            No executions found
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            tbody.innerHTML = executions.map(execution => {
+                const statusClass = execution.status === 'completed' ? 'text-green-400' : 
+                                  execution.status === 'running' ? 'text-yellow-400' : 'text-red-400';
+                
+                const startTime = new Date(execution.start_time);
+                const endTime = execution.end_time ? new Date(execution.end_time) : null;
+                const duration = execution.execution_time ? `${execution.execution_time}ms` : 'Running';
+                
+                return `
+                    <tr class="border-b border-gray-800 hover:bg-gray-800/50 transition-colors">
+                        <td class="py-3 px-4 text-sm text-gray-300">${execution.agent_name}</td>
+                        <td class="py-3 px-4">
+                            <span class="${statusClass} capitalize">${execution.status}</span>
+                        </td>
+                        <td class="py-3 px-4 text-sm text-gray-300">${startTime.toLocaleTimeString()}</td>
+                        <td class="py-3 px-4 text-sm text-gray-300">${duration}</td>
+                        <td class="py-3 px-4 text-sm text-gray-400">
+                            <button class="text-blue-400 hover:text-blue-300 text-sm" onclick="viewExecution(${execution.id})">View</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function selectAgent(agentId) {
+            fetch(`${API_BASE}/agents/${agentId}`)
+                .then(response => response.json())
+                .then(agent => {
+                    const detailsDiv = document.getElementById('agentDetails');
+                    detailsDiv.innerHTML = `
+                        <div class="space-y-3">
+                            <div><span class="text-gray-400">Name:</span> ${agent.name}</div>
+                            <div><span class="text-gray-400">Type:</span> ${agent.type}</div>
+                            <div><span class="text-gray-400">Status:</span> ${agent.is_active ? 'Active' : 'Inactive'}</div>
+                            <div><span class="text-gray-400">Created:</span> ${new Date(agent.created_at).toLocaleString()}</div>
+                            <div><span class="text-gray-400">Description:</span> ${agent.description || 'No description'}</div>
+                            <div><span class="text-gray-400">Config:</span> <pre class="text-xs bg-gray-900 p-2 rounded mt-1">${JSON.stringify(JSON.parse(agent.config || '{}'), null, 2)}</pre></div>
+                        </div>
+                    `;
+                })
+                .catch(error => {
+                    console.error('Error fetching agent details:', error);
+                    document.getElementById('agentDetails').innerHTML = '<p class="text-red-400">Error loading agent details</p>';
+                });
+        }
+
+        function showAddAgentModal() {
+            document.getElementById('modalTitle').textContent = 'Add New Agent';
+            document.getElementById('agentForm').reset();
+            document.getElementById('agentModal').classList.remove('hidden');
+        }
+
+        function hideAgentModal() {
+            document.getElementById('agentModal').classList.add('hidden');
+        }
+
+        async function saveAgent(event) {
+            event.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('agentName').value,
+                type: document.getElementById('agentType').value,
+                description: document.getElementById('agentDescription').value,
+                config: {}
+            };
+            
+            try {
+                const method = document.getElementById('modalTitle').textContent.includes('Add') ? 'POST' : 'PUT';
+                const url = document.getElementById('modalTitle').textContent.includes('Add') 
+                    ? `${API_BASE}/agents` 
+                    : `${API_BASE}/agents/${window.currentEditingAgentId}`;
+                
+                const response = await fetch(url, {
+                    method: method,
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+                
+                if (response.ok) {
+                    hideAgentModal();
+                    loadAgentData();
+                    showToast('Agent saved successfully', 'success');
+                } else {
+                    const error = await response.json();
+                    showToast(error.error || 'Failed to save agent', 'error');
+                }
+            } catch (error) {
+                console.error('Error saving agent:', error);
+                showToast('Error saving agent', 'error');
+            }
+        }
+
+        function editAgent(agentId) {
+            window.currentEditingAgentId = agentId;
+            
+            fetch(`${API_BASE}/agents/${agentId}`)
+                .then(response => response.json())
+                .then(agent => {
+                    document.getElementById('agentName').value = agent.name;
+                    document.getElementById('agentType').value = agent.type;
+                    document.getElementById('agentDescription').value = agent.description || '';
+                    document.getElementById('modalTitle').textContent = 'Edit Agent';
+                    document.getElementById('agentModal').classList.remove('hidden');
+                })
+                .catch(error => {
+                    console.error('Error fetching agent for edit:', error);
+                    showToast('Error fetching agent details', 'error');
+                });
+        }
+
+        async function deleteAgent(agentId) {
+            if (confirm('Are you sure you want to delete this agent?')) {
+                try {
+                    const response = await fetch(`${API_BASE}/agents/${agentId}`, {
+                        method: 'DELETE'
+                    });
+                    
+                    if (response.ok) {
+                        loadAgentData();
+                        showToast('Agent deleted successfully', 'success');
+                    } else {
+                        const error = await response.json();
+                        showToast(error.error || 'Failed to delete agent', 'error');
+                    }
+                } catch (error) {
+                    console.error('Error deleting agent:', error);
+                    showToast('Error deleting agent', 'error');
+                }
+            }
+        }
+
+        function viewExecution(executionId) {
+            // This would open a modal with execution details
+            showToast(`Viewing execution ${executionId}`, 'info');
+        }
+
+        // Toast notification system
+        function showToast(message, type = 'info') {
+            // Remove any existing toasts
+            const existingToast = document.getElementById('toast-notification');
+            if (existingToast) existingToast.remove();
+            
+            const toast = document.createElement('div');
+            toast.id = 'toast-notification';
+            toast.className = `fixed top-4 right-4 p-4 rounded-lg shadow-lg z-50 max-w-sm transition-all duration-300 transform`;
+            
+            // Set color based on type
+            switch(type) {
+                case 'success':
+                    toast.className += ' bg-green-600 text-white';
+                    break;
+                case 'error':
+                    toast.className += ' bg-red-600 text-white';
+                    break;
+                case 'warning':
+                    toast.className += ' bg-yellow-600 text-white';
+                    break;
+                default:
+                    toast.className += ' bg-blue-600 text-white';
+            }
+            
+            toast.innerHTML = `
+                <div class="flex items-center justify-between">
+                    <span>${message}</span>
+                    <button onclick="this.parentElement.parentElement.remove()" class="ml-4 text-white hover:text-gray-200">&times;</button>
+                </div>
+            `;
+            
+            document.body.appendChild(toast);
+            
+            // Auto-remove after 5 seconds
+            setTimeout(() => {
+                if (toast.parentNode) {
+                    toast.style.opacity = '0';
+                    setTimeout(() => {
+                        if (toast.parentNode) toast.remove();
+                    }, 300);
+                }
+            }, 5000);
+        }
+        
+        // WebSocket connection setup
+        function setupWebSocket() {
+            try {
+                ws = new WebSocket('ws://localhost:3002');
+                
+                ws.onopen = function(event) {
+                    console.log('WebSocket connected to agent management');
+                    showToast('Real-time updates connected', 'success');
+                };
+                
+                ws.onmessage = function(event) {
+                    const data = JSON.parse(event.data);
+                    console.log('WebSocket message received:', data);
+                    
+                    // Handle different message types
+                    switch(data.type) {
+                        case 'agent_status':
+                            updateStatsFromWebSocket(data.payload);
+                            break;
+                        case 'agent_list':
+                            renderAgents(data.payload);
+                            break;
+                        case 'execution_update':
+                            // Refresh executions when there's an update
+                            loadAgentData();
+                            break;
+                        case 'realtime_activity':
+                            // Update real-time activity display
+                            renderRealtimeActivity(data.payload);
+                            break;
+                        case 'agent_activity':
+                            // Update specific agent activity
+                            updateAgentActivity(data.payload);
+                            break;
+                    }
+                };
+                
+                ws.onclose = function(event) {
+                    console.log('WebSocket disconnected from agent management');
+                    showToast('Real-time updates disconnected', 'warning');
+                };
+                
+                ws.onerror = function(error) {
+                    console.error('WebSocket error:', error);
+                };
+                
+            } catch (error) {
+                console.error('Failed to setup WebSocket:', error);
+            }
+        }
+        
+        function updateStatsFromWebSocket(payload) {
+            document.getElementById('totalAgents').textContent = payload.total_agents || 0;
+            document.getElementById('activeAgents').textContent = payload.active_agents || 0;
+            document.getElementById('recentExecutions').textContent = payload.executions || 0;
+        }
+        
+        function updateAgentActivity(payload) {
+            // Update agent-specific activity in the UI
+            const agentRow = document.querySelector(`tr[data-agent-id="${payload.agent_id}"]`);
+            if (agentRow) {
+                // Update request count and status
+                const requestCell = agentRow.cells[4]; // Requests column
+                if (requestCell) {
+                    requestCell.textContent = payload.request_count || 0;
+                }
+            }
+            
+            // Also update the real-time activity display
+            if (payload.activity) {
+                const currentActivities = document.getElementById('realtimeActivity').innerHTML;
+                // Prepend new activity
+                renderRealtimeActivity({recent_activities: [payload.activity, ...[]]});
+            }
+        }
+    </script>
+</body>
+</html>

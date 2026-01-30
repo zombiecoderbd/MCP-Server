@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Graphs | MCP-ACP Bridge</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+   <link rel="stylesheet" href="./public/style.css">
+    <link rel="stylesheet" href="./public/main.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <aside>
+        <div class="p-6 flex items-center gap-3">
+            <div class="w-10 h-10 bg-blue-600 rounded flex items-center justify-center">
+                <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+            </div>
+            <h1 class="text-xl font-bold tracking-tight">Zombie<span class="text-blue-500">Coder</span></h1>        </div>
+        <nav class="flex-1 mt-4">
+            <a href="index.html" class="nav-link">Overview</a>
+            <a href="dashboard.html" class="nav-link active">Dashboard Graphs</a>
+            <a href="connections-dynamic.html" class="nav-link">Connections</a>
+            <a href="logs-realtime.html" class="nav-link">Audit Logs</a>
+            <a href="agents.html" class="nav-link">Agents</a>
+            <a href="agent-testing.html" class="nav-link">Agent Testing</a>
+            <a href="config-dynamic.html" class="nav-link">ACP Config</a>
+        </nav>
+    </aside>
+
+    <main>
+        <header>
+            <div class="text-sm font-medium text-gray-500">Analytics / <span class="text-white">Dashboard Graphs</span></div>
+        </header>
+
+        <section class="mt-8 space-y-8">
+            <div class="flex justify-between items-end">
+                <div>
+                    <h2 class="text-2xl font-bold font-orbitron italic">Zombie Coder</h2>
+                    <p class="text-gray-500 text-sm italic">যেখানে কোড ও কথা বলে.</p>
+                </div>
+                <div class="flex gap-3">
+                    <select class="bg-gray-900 border border-gray-800 px-4 py-2 rounded text-sm">
+                        <option>Last 24 Hours</option>
+                        <option>Last 7 Days</option>
+                        <option>Last 30 Days</option>
+                    </select>
+                    <button class="btn-primary">EXPORT DATA</button>
+                </div>
+            </div>
+
+            <!-- Graphs Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Task Completion Rate -->
+                <div class="card">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-bold text-gray-200">Task Completion Rate</h3>
+                        <span class="text-xs font-mono text-green-500">+12%</span>
+                    </div>
+                    <div class="h-64">
+                        <canvas id="taskCompletionChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Agent Activity -->
+                <div class="card">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-bold text-gray-200">Agent Activity Distribution</h3>
+                        <span class="text-xs font-mono text-blue-500">24h</span>
+                    </div>
+                    <div class="h-64">
+                        <canvas id="agentActivityChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- System Throughput -->
+                <div class="card">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-bold text-gray-200">System Throughput (GB/S)</h3>
+                        <span class="text-xs font-mono text-yellow-500">Real-time</span>
+                    </div>
+                    <div class="h-64">
+                        <canvas id="throughputChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Error Rates -->
+                <div class="card">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-bold text-gray-200">Error Rate Trends</h3>
+                        <span class="text-xs font-mono text-red-500">Critical</span>
+                    </div>
+                    <div class="h-64">
+                        <canvas id="errorRateChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filtering Options -->
+            <div class="card">
+                <h3 class="font-bold text-gray-200 mb-4">Filter Options</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div>
+                        <label class="text-[10px] font-black uppercase text-gray-500 tracking-widest">Agent Type</label>
+                        <select class="w-full bg-gray-900 border border-gray-800 p-3 rounded text-sm mt-2">
+                            <option>All Agents</option>
+                            <option>Data Processors</option>
+                            <option>Analysis Agents</option>
+                            <option>Communication Agents</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-[10px] font-black uppercase text-gray-500 tracking-widest">Time Range</label>
+                        <select class="w-full bg-gray-900 border border-gray-800 p-3 rounded text-sm mt-2">
+                            <option>Real-time</option>
+                            <option>Last Hour</option>
+                            <option>Today</option>
+                            <option>This Week</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-[10px] font-black uppercase text-gray-500 tracking-widest">Metric Type</label>
+                        <select class="w-full bg-gray-900 border border-gray-800 p-3 rounded text-sm mt-2">
+                            <option>All Metrics</option>
+                            <option>Performance</option>
+                            <option>Errors</option>
+                            <option>Latency</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="../public/script.js"></script>
+    <script>
+        let charts = {};
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            loadDashboardData();
+            // Refresh data every 5 seconds
+            setInterval(loadDashboardData, 5000);
+        });
+
+        async function loadDashboardData() {
+            try {
+                const response = await fetch('http://localhost:3002/api/dashboard/stats');
+                const data = await response.json();
+                
+                updateDashboardStats(data);
+                updateCharts(data);
+            } catch (error) {
+                console.error('Failed to load dashboard data:', error);
+            }
+        }
+
+        function updateDashboardStats(data) {
+            // Update server info
+            const serverInfoDiv = document.querySelector('.flex.justify-between.items-end div:first-child');
+            if (serverInfoDiv) {
+                serverInfoDiv.innerHTML = `
+                    <h2 class="text-2xl font-bold font-orbitron italic">Zombie Coder</h2>
+                    <p class="text-gray-500 text-sm italic">যেখানে কোড ও কথা বলে.</p>
+                    <p class="text-gray-400 text-xs mt-1">Uptime: ${Math.floor(data.serverInfo.uptime)}s | Memory: ${(data.serverInfo.memoryUsage.heapUsed / 1024 / 1024).toFixed(1)} MB</p>
+                `;
+            }
+
+            // Update request stats if we have elements for them
+            const requestStats = data.requestStats;
+            if (requestStats) {
+                // You can update specific elements here based on your HTML structure
+                console.log('Request Stats:', requestStats);
+            }
+        }
+
+        function updateCharts(data) {
+            // Task Completion Rate Chart
+            if (!charts.taskCompletionChart) {
+                const taskCtx = document.getElementById('taskCompletionChart').getContext('2d');
+                charts.taskCompletionChart = new Chart(taskCtx, {
+                    type: 'line',
+                    data: {
+                        labels: [],
+                        datasets: [{
+                            label: 'Completion Rate %',
+                            data: [],
+                            borderColor: '#22c55e',
+                            backgroundColor: 'rgba(34, 197, 94, 0.1)',
+                            tension: 0.4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            y: {
+                                min: 0,
+                                max: 100
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Update with real data
+            const completionRate = data.operationStats.successRate || 0;
+            charts.taskCompletionChart.data.labels.push(new Date().toLocaleTimeString());
+            charts.taskCompletionChart.data.datasets[0].data.push(completionRate);
+            
+            // Keep only last 10 data points
+            if (charts.taskCompletionChart.data.labels.length > 10) {
+                charts.taskCompletionChart.data.labels.shift();
+                charts.taskCompletionChart.data.datasets[0].data.shift();
+            }
+            
+            charts.taskCompletionChart.update();
+
+            // Agent Activity Chart
+            if (!charts.agentActivityChart) {
+                const activityCtx = document.getElementById('agentActivityChart').getContext('2d');
+                charts.agentActivityChart = new Chart(activityCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Successful', 'Failed', 'Pending'],
+                        datasets: [{
+                            data: [0, 0, 0],
+                            backgroundColor: ['#22c55e', '#ef4444', '#94a3b8']
+                        }]
+                    }
+                });
+            }
+
+            // Update with real data
+            const ops = data.operationStats;
+            charts.agentActivityChart.data.datasets[0].data = [
+                ops.successful || 0,
+                ops.failed || 0,
+                Math.max(0, ops.total - (ops.successful + ops.failed))
+            ];
+            charts.agentActivityChart.update();
+
+            // System Throughput Chart
+            if (!charts.throughputChart) {
+                const throughputCtx = document.getElementById('throughputChart').getContext('2d');
+                charts.throughputChart = new Chart(throughputCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Requests', 'Operations', 'Logs'],
+                        datasets: [{
+                            label: 'Count',
+                            data: [0, 0, 0],
+                            backgroundColor: ['#3b82f6', '#8b5cf6', '#06b6d4']
+                        }]
+                    }
+                });
+            }
+
+            // Update with real data
+            charts.throughputChart.data.datasets[0].data = [
+                data.requestStats.total_requests || 0,
+                data.operationStats.total || 0,
+                data.logStats.total || 0
+            ];
+            charts.throughputChart.update();
+
+            // Error Rate Chart
+            if (!charts.errorRateChart) {
+                const errorCtx = document.getElementById('errorRateChart').getContext('2d');
+                charts.errorRateChart = new Chart(errorCtx, {
+                    type: 'line',
+                    data: {
+                        labels: [],
+                        datasets: [{
+                            label: 'Errors',
+                            data: [],
+                            borderColor: '#ef4444',
+                            backgroundColor: 'rgba(239, 68, 68, 0.1)'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } }
+                    }
+                });
+            }
+
+            // Update with real data
+            const errorCount = data.logStats.errors || 0;
+            charts.errorRateChart.data.labels.push(new Date().toLocaleTimeString());
+            charts.errorRateChart.data.datasets[0].data.push(errorCount);
+            
+            // Keep only last 10 data points
+            if (charts.errorRateChart.data.labels.length > 10) {
+                charts.errorRateChart.data.labels.shift();
+                charts.errorRateChart.data.datasets[0].data.shift();
+            }
+            
+            charts.errorRateChart.update();
+        }
+    </script>
+</body>
+</html>

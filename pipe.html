@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pipeline Workflow | ZombieCoder MCP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="./admin/public/style.css">
+    <link rel="stylesheet" href="./zombiecoder-mcp-server/public/main.css">
+</head>
+<body class="bg-gray-900 text-white">
+    <div class="container mx-auto px-4 py-8">
+        <h1 class="text-3xl font-bold mb-8 text-center">ZombieCoder MCP Pipeline Workflow</h1>
+        
+        <!-- Pipeline Visualization -->
+        <div class="bg-gray-800 rounded-lg p-6 mb-8">
+            <h2 class="text-xl font-bold mb-4 text-blue-400">Pipeline Architecture</h2>
+            
+            <div class="space-y-4">
+                <!-- Step 1: Input Processing -->
+                <div class="flex items-center">
+                    <div class="w-8 h-8 rounded-full bg-green-500 flex items-center justify-center mr-4">
+                        <span class="text-white font-bold">1</span>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="font-bold text-green-400">Input Processing</h3>
+                        <p class="text-gray-300 text-sm">User query is received and parsed through MCP protocol</p>
+                    </div>
+                </div>
+                
+                <!-- Step 2: Agent Selection -->
+                <div class="flex items-center">
+                    <div class="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center mr-4">
+                        <span class="text-white font-bold">2</span>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="font-bold text-blue-400">Agent Selection</h3>
+                        <p class="text-gray-300 text-sm">Appropriate agent is selected based on query context and capabilities</p>
+                    </div>
+                </div>
+                
+                <!-- Step 3: Persona Loading -->
+                <div class="flex items-center">
+                    <div class="w-8 h-8 rounded-full bg-purple-500 flex items-center justify-center mr-4">
+                        <span class="text-white font-bold">3</span>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="font-bold text-purple-400">Persona Loading</h3>
+                        <p class="text-gray-300 text-sm">Agent loads its specific persona and behavioral configuration</p>
+                    </div>
+                </div>
+                
+                <!-- Step 4: Tool Initialization -->
+                <div class="flex items-center">
+                    <div class="w-8 h-8 rounded-full bg-yellow-500 flex items-center justify-center mr-4">
+                        <span class="text-white font-bold">4</span>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="font-bold text-yellow-400">Tool Initialization</h3>
+                        <p class="text-gray-300 text-sm">Required tools and functions are initialized for the task</p>
+                    </div>
+                </div>
+                
+                <!-- Step 5: Database Consultation -->
+                <div class="flex items-center">
+                    <div class="w-8 h-8 rounded-full bg-indigo-500 flex items-center justify-center mr-4">
+                        <span class="text-white font-bold">5</span>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="font-bold text-indigo-400">Database Consultation</h3>
+                        <p class="text-gray-300 text-sm">Knowledge base and context data is retrieved from SQLite database</p>
+                    </div>
+                </div>
+                
+                <!-- Step 6: Tool Execution -->
+                <div class="flex items-center">
+                    <div class="w-8 h-8 rounded-full bg-red-500 flex items-center justify-center mr-4">
+                        <span class="text-white font-bold">6</span>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="font-bold text-red-400">Tool Execution</h3>
+                        <p class="text-gray-300 text-sm">Tools are executed to process the request and generate intermediate results</p>
+                    </div>
+                </div>
+                
+                <!-- Step 7: Response Generation -->
+                <div class="flex items-center">
+                    <div class="w-8 h-8 rounded-full bg-pink-500 flex items-center justify-center mr-4">
+                        <span class="text-white font-bold">7</span>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="font-bold text-pink-400">Response Generation</h3>
+                        <p class="text-gray-300 text-sm">Final response is generated following agent's persona and guidelines</p>
+                    </div>
+                </div>
+                
+                <!-- Step 8: Metrics Recording -->
+                <div class="flex items-center">
+                    <div class="w-8 h-8 rounded-full bg-teal-500 flex items-center justify-center mr-4">
+                        <span class="text-white font-bold">8</span>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="font-bold text-teal-400">Metrics Recording</h3>
+                        <p class="text-gray-300 text-sm">Performance metrics and execution data are recorded for monitoring</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- WebSocket Connection Status -->
+        <div class="bg-gray-800 rounded-lg p-6 mb-8">
+            <h2 class="text-xl font-bold mb-4 text-green-400">WebSocket Connection Status</h2>
+            <div class="flex items-center">
+                <div id="websocket-status" class="w-3 h-3 rounded-full bg-red-500 mr-2"></div>
+                <span id="websocket-text" class="text-gray-300">Disconnected</span>
+            </div>
+            <div class="mt-4">
+                <button id="connect-websocket" class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded text-sm mr-2">Connect WebSocket</button>
+                <button id="disconnect-websocket" class="bg-red-600 hover:bg-red-700 px-4 py-2 rounded text-sm" disabled>Disconnect</button>
+            </div>
+        </div>
+        
+        <!-- Real-time Agent Status -->
+        <div class="bg-gray-800 rounded-lg p-6 mb-8">
+            <h2 class="text-xl font-bold mb-4 text-yellow-400">Real-time Agent Status</h2>
+            <div id="agent-status-container">
+                <p class="text-gray-400 text-center py-4">Loading agent status...</p>
+            </div>
+        </div>
+        
+        <!-- Execution Logs -->
+        <div class="bg-gray-800 rounded-lg p-6">
+            <h2 class="text-xl font-bold mb-4 text-purple-400">Real-time Execution Logs</h2>
+            <div id="execution-logs" class="bg-gray-900 rounded p-4 h-64 overflow-y-auto font-mono text-sm">
+                <p class="text-gray-400">Waiting for execution logs...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // WebSocket connection
+        let ws = null;
+        const API_BASE = 'http://localhost:3002/api';
+        
+        // Update WebSocket status
+        function updateWebSocketStatus(connected) {
+            const statusDot = document.getElementById('websocket-status');
+            const statusText = document.getElementById('websocket-text');
+            const connectBtn = document.getElementById('connect-websocket');
+            const disconnectBtn = document.getElementById('disconnect-websocket');
+            
+            if (connected) {
+                statusDot.className = 'w-3 h-3 rounded-full bg-green-500 mr-2';
+                statusText.textContent = 'Connected';
+                connectBtn.disabled = true;
+                disconnectBtn.disabled = false;
+            } else {
+                statusDot.className = 'w-3 h-3 rounded-full bg-red-500 mr-2';
+                statusText.textContent = 'Disconnected';
+                connectBtn.disabled = false;
+                disconnectBtn.disabled = true;
+            }
+        }
+        
+        // Connect WebSocket
+        document.getElementById('connect-websocket').addEventListener('click', function() {
+            try {
+                ws = new WebSocket('ws://localhost:3002');
+                
+                ws.onopen = function(event) {
+                    console.log('WebSocket connected');
+                    updateWebSocketStatus(true);
+                    addLogMessage('WebSocket connection established', 'success');
+                };
+                
+                ws.onmessage = function(event) {
+                    const data = JSON.parse(event.data);
+                    console.log('Received:', data);
+                    addLogMessage(`Received: ${JSON.stringify(data)}`, 'info');
+                    
+                    // Update agent status display
+                    if (data.type === 'agent_status') {
+                        updateAgentStatus(data.payload);
+                    }
+                };
+                
+                ws.onclose = function(event) {
+                    console.log('WebSocket disconnected');
+                    updateWebSocketStatus(false);
+                    addLogMessage('WebSocket connection closed', 'warning');
+                };
+                
+                ws.onerror = function(error) {
+                    console.error('WebSocket error:', error);
+                    addLogMessage('WebSocket connection error', 'error');
+                };
+                
+            } catch (error) {
+                console.error('Failed to connect WebSocket:', error);
+                addLogMessage('Failed to connect WebSocket: ' + error.message, 'error');
+            }
+        });
+        
+        // Disconnect WebSocket
+        document.getElementById('disconnect-websocket').addEventListener('click', function() {
+            if (ws) {
+                ws.close();
+                ws = null;
+            }
+        });
+        
+        // Add log message
+        function addLogMessage(message, type = 'info') {
+            const logContainer = document.getElementById('execution-logs');
+            const timestamp = new Date().toLocaleTimeString();
+            const logEntry = document.createElement('div');
+            
+            let colorClass = 'text-gray-300';
+            switch(type) {
+                case 'success': colorClass = 'text-green-400'; break;
+                case 'error': colorClass = 'text-red-400'; break;
+                case 'warning': colorClass = 'text-yellow-400'; break;
+                case 'info': colorClass = 'text-blue-400'; break;
+            }
+            
+            logEntry.className = `mb-1 ${colorClass}`;
+            logEntry.innerHTML = `[${timestamp}] ${message}`;
+            
+            logContainer.appendChild(logEntry);
+            logContainer.scrollTop = logContainer.scrollHeight;
+            
+            // Keep only last 50 messages
+            if (logContainer.children.length > 50) {
+                logContainer.removeChild(logContainer.firstChild);
+            }
+        }
+        
+        // Update agent status display
+        function updateAgentStatus(status) {
+            const container = document.getElementById('agent-status-container');
+            container.innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-gray-700 p-4 rounded">
+                        <div class="text-2xl font-bold text-blue-400">${status.total_agents || 0}</div>
+                        <div class="text-gray-400">Total Agents</div>
+                    </div>
+                    <div class="bg-gray-700 p-4 rounded">
+                        <div class="text-2xl font-bold text-green-400">${status.active_agents || 0}</div>
+                        <div class="text-gray-400">Active Agents</div>
+                    </div>
+                    <div class="bg-gray-700 p-4 rounded">
+                        <div class="text-2xl font-bold text-yellow-400">${status.executions || 0}</div>
+                        <div class="text-gray-400">Recent Executions</div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        // Load initial agent data
+        async function loadAgentStatus() {
+            try {
+                const response = await fetch(`${API_BASE}/agents`);
+                const agents = await response.json();
+                
+                const activeAgents = agents.filter(agent => agent.is_active).length;
+                
+                updateAgentStatus({
+                    total_agents: agents.length,
+                    active_agents: activeAgents,
+                    executions: 1 // From our test data
+                });
+                
+                addLogMessage(`Loaded ${agents.length} agents (${activeAgents} active)`, 'success');
+                
+            } catch (error) {
+                console.error('Error loading agent status:', error);
+                addLogMessage('Error loading agent status: ' + error.message, 'error');
+            }
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadAgentStatus();
+            
+            // Add some initial log messages
+            addLogMessage('Pipeline workflow page loaded', 'success');
+            addLogMessage('Ready to connect WebSocket for real-time updates', 'info');
+        });
+    </script>
+</body>
+</html>

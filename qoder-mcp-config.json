@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "zombiecoder": {
+      "command": "node",
+      "args": ["/home/sahon/mcp-server/zombiecoder-mcp-server/src/index.js"],
+      "env": {
+        "NODE_ENV": "production"
+      }
+    }
+  }
+}

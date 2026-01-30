@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent Testing | ZombieCoder MCP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="./public/style.css">
+    <link rel="stylesheet" href="../public/main.css">
+</head>
+<body>
+    <aside>
+        <div class="p-6 flex items-center gap-3">
+            <div class="w-10 h-10 bg-blue-600 rounded flex items-center justify-center">
+                <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+            </div>
+            <h1 class="text-xl font-bold tracking-tight">Zombie<span class="text-blue-500">Coder</span></h1>
+        </div>
+        <nav class="flex-1 mt-4">
+            <a href="index.html" class="nav-link">Overview</a>
+            <a href="dashboard.html" class="nav-link">Dashboard Graphs</a>
+            <a href="connections-dynamic.html" class="nav-link">Connections</a>
+            <a href="logs-realtime.html" class="nav-link">Audit Logs</a>
+            <a href="agents.html" class="nav-link">Agents</a>
+            <a href="agent-testing.html" class="nav-link active">Agent Testing</a>
+            <a href="config-dynamic.html" class="nav-link">ACP Config</a>
+        </nav>
+    </aside>
+
+    <main>
+        <header>
+            <div class="text-sm font-medium text-gray-500">Testing / <span class="text-white">Agent Capabilities</span></div>
+        </header>
+
+        <section class="mt-8 space-y-6">
+            <div class="flex justify-between items-center">
+                <div>
+                    <h2 class="text-2xl font-bold font-orbitron italic">Agent Memory & Capability Testing</h2>
+                    <p class="text-gray-500 text-sm italic">Test agent conversations, memory, tools, and performance</p>
+                </div>
+                <div class="flex gap-3">
+                    <button id="refreshTestsBtn" class="btn-primary">REFRESH TESTS</button>
+                    <button id="clearMemoryBtn" class="bg-red-600 hover:bg-red-700 px-4 py-2 rounded text-sm">CLEAR MEMORY</button>
+                </div>
+            </div>
+
+            <!-- Agent Selection -->
+            <div class="card">
+                <h3 class="font-bold text-gray-200 mb-4">Select Agent for Testing</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="text-sm text-gray-400">Agent</label>
+                        <select id="agentSelector" class="w-full bg-gray-700 text-white rounded px-3 py-2 mt-1">
+                            <option value="">Loading agents...</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-sm text-gray-400">Model</label>
+                        <select id="modelSelector" class="w-full bg-gray-700 text-white rounded px-3 py-2 mt-1">
+                            <option value="gpt-4">GPT-4</option>
+                            <option value="llama">Llama</option>
+                            <option value="claude">Claude</option>
+                            <option value="mistral">Mistral</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-sm text-gray-400">Temperature</label>
+                        <input type="range" id="temperatureSlider" min="0" max="1" step="0.1" value="0.7" class="w-full mt-2">
+                        <div class="text-xs text-gray-400 text-center" id="tempValue">0.7</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Conversation Testing -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Input Panel -->
+                <div class="card">
+                    <h3 class="font-bold text-gray-200 mb-4">Conversation Testing</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="text-sm text-gray-400">Your Message</label>
+                            <textarea id="userInput" class="w-full bg-gray-700 text-white rounded px-3 py-2 mt-1 h-32" placeholder="Enter your message here..."></textarea>
+                        </div>
+                        <div class="flex gap-2">
+                            <button id="sendBtn" class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded text-sm flex-1">SEND MESSAGE</button>
+                            <button id="testToolsBtn" class="bg-purple-600 hover:bg-purple-700 px-4 py-2 rounded text-sm">TEST TOOLS</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Response Panel -->
+                <div class="card">
+                    <h3 class="font-bold text-gray-200 mb-4">Agent Response</h3>
+                    <div id="responseArea" class="bg-gray-800 rounded p-4 h-64 overflow-y-auto">
+                        <div class="text-gray-500 text-center py-16">
+                            Send a message to see the agent's response
+                        </div>
+                    </div>
+                    <div class="mt-4 text-sm text-gray-400">
+                        <div class="flex justify-between">
+                            <span>Response Time: <span id="responseTime">0ms</span></span>
+                            <span>Tokens Used: <span id="tokenCount">0</span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Agent Memory View -->
+            <div class="card">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="font-bold text-gray-200">Agent Memory & Context</h3>
+                    <button id="exportMemoryBtn" class="bg-green-600 hover:bg-green-700 px-3 py-1 rounded text-sm">EXPORT</button>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                    <div>
+                        <h4 class="text-sm font-medium text-gray-300 mb-2">Conversation History</h4>
+                        <div id="conversationHistory" class="bg-gray-800 rounded p-3 h-48 overflow-y-auto text-sm">
+                            <div class="text-gray-500">No conversation history yet</div>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-medium text-gray-300 mb-2">Available Tools</h4>
+                        <div id="availableTools" class="bg-gray-800 rounded p-3 h-48 overflow-y-auto text-sm">
+                            <div class="text-gray-500">Loading tools...</div>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-medium text-gray-300 mb-2">Agent Capabilities</h4>
+                        <div id="agentCapabilities" class="bg-gray-800 rounded p-3 h-48 overflow-y-auto text-sm">
+                            <div class="text-gray-500">Loading capabilities...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Performance Metrics -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div class="card">
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-blue-400" id="totalRequests">0</div>
+                        <div class="text-sm text-gray-400">Total Requests</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-green-400" id="avgResponseTime">0ms</div>
+                        <div class="text-sm text-gray-400">Avg Response Time</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-yellow-400" id="successRate">0%</div>
+                        <div class="text-sm text-gray-400">Success Rate</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-purple-400" id="activeSessions">0</div>
+                        <div class="text-sm text-gray-400">Active Sessions</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tool Testing Section -->
+            <div class="card">
+                <h3 class="font-bold text-gray-200 mb-4">Tool Testing</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="text-sm text-gray-400">Select Tool</label>
+                        <select id="toolSelector" class="w-full bg-gray-700 text-white rounded px-3 py-2 mt-1">
+                            <option value="">Select an agent first</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-sm text-gray-400">Tool Parameters (JSON)</label>
+                        <textarea id="toolParams" class="w-full bg-gray-700 text-white rounded px-3 py-2 mt-1 h-24" placeholder='{"param1": "value1", "param2": "value2"}'></textarea>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <button id="executeToolBtn" class="bg-orange-600 hover:bg-orange-700 px-4 py-2 rounded text-sm">EXECUTE TOOL</button>
+                </div>
+                <div id="toolResult" class="mt-4 bg-gray-800 rounded p-3 min-h-24">
+                    <div class="text-gray-500">Tool execution results will appear here</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const API_BASE = 'http://localhost:3002/api';
+        let currentAgent = null;
+        let conversationHistory = [];
+        let performanceMetrics = {
+            totalRequests: 0,
+            totalResponseTime: 0,
+            successfulRequests: 0
+        };
+
+        document.addEventListener('DOMContentLoaded', function() {
+            setupEventListeners();
+            loadAgents();
+            loadPerformanceMetrics();
+            
+            // Auto-refresh every 5 seconds
+            setInterval(loadPerformanceMetrics, 5000);
+        });
+
+        function setupEventListeners() {
+            document.getElementById('agentSelector').addEventListener('change', loadAgentDetails);
+            document.getElementById('sendBtn').addEventListener('click', sendMessage);
+            document.getElementById('testToolsBtn').addEventListener('click', testAllTools);
+            document.getElementById('executeToolBtn').addEventListener('click', executeSelectedTool);
+            document.getElementById('refreshTestsBtn').addEventListener('click', refreshAllData);
+            document.getElementById('clearMemoryBtn').addEventListener('click', clearAgentMemory);
+            document.getElementById('exportMemoryBtn').addEventListener('click', exportMemory);
+            document.getElementById('temperatureSlider').addEventListener('input', updateTempValue);
+            
+            // Enter key in textarea sends message
+            document.getElementById('userInput').addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    sendMessage();
+                }
+            });
+        }
+
+        async function loadAgents() {
+            try {
+                const response = await fetch(`${API_BASE}/agents`);
+                const agents = await response.json();
+                
+                const selector = document.getElementById('agentSelector');
+                selector.innerHTML = agents.map(agent => 
+                    `<option value="${agent.id}">${agent.name} (${agent.type})</option>`
+                ).join('');
+                
+                if (agents.length > 0) {
+                    selector.value = agents[0].id;
+                    loadAgentDetails();
+                }
+            } catch (error) {
+                console.error('Failed to load agents:', error);
+                showToast('Failed to load agents', 'error');
+            }
+        }
+
+        async function loadAgentDetails() {
+            const agentId = document.getElementById('agentSelector').value;
+            if (!agentId) return;
+            
+            try {
+                const response = await fetch(`${API_BASE}/agents/${agentId}`);
+                currentAgent = await response.json();
+                
+                // Load tools
+                loadAgentTools(agentId);
+                
+                // Load capabilities
+                loadAgentCapabilities(currentAgent);
+                
+                showToast(`Loaded agent: ${currentAgent.name}`, 'success');
+                
+            } catch (error) {
+                console.error('Failed to load agent details:', error);
+                showToast('Failed to load agent details', 'error');
+            }
+        }
+
+        async function loadAgentTools(agentId) {
+            try {
+                const response = await fetch(`${API_BASE}/agents/${agentId}/tools`);
+                const tools = await response.json();
+                
+                const toolsContainer = document.getElementById('availableTools');
+                toolsContainer.innerHTML = tools.map(tool => `
+                    <div class="mb-2 p-2 bg-gray-700/50 rounded">
+                        <div class="font-medium text-blue-400">${tool.name}</div>
+                        <div class="text-xs text-gray-400">${tool.description}</div>
+                    </div>
+                `).join('') || '<div class="text-gray-500">No tools available</div>';
+                
+                // Populate tool selector
+                const toolSelector = document.getElementById('toolSelector');
+                toolSelector.innerHTML = tools.map(tool => 
+                    `<option value="${tool.name}">${tool.name}</option>`
+                ).join('') || '<option value="">No tools available</option>';
+                
+            } catch (error) {
+                document.getElementById('availableTools').innerHTML = '<div class="text-red-400">Error loading tools</div>';
+            }
+        }
+
+        function loadAgentCapabilities(agent) {
+            const capabilitiesContainer = document.getElementById('agentCapabilities');
+            const config = JSON.parse(agent.config || '{}');
+            
+            capabilitiesContainer.innerHTML = `
+                <div class="space-y-2">
+                    <div><span class="text-gray-400">Model:</span> ${config.model || 'GPT-4'}</div>
+                    <div><span class="text-gray-400">Max Tokens:</span> ${config.max_tokens || '4096'}</div>
+                    <div><span class="text-gray-400">Temperature:</span> ${config.temperature || '0.7'}</div>
+                    <div><span class="text-gray-400">Memory Size:</span> ${config.memory_size || '10'} conversations</div>
+                    <div><span class="text-gray-400">Tools Enabled:</span> ${config.tools ? config.tools.length : 0}</div>
+                    <div><span class="text-gray-400">Requests Handled:</span> ${config.requests_handled || 0}</div>
+                </div>
+            `;
+        }
+
+        async function sendMessage() {
+            const userInput = document.getElementById('userInput').value.trim();
+            const agentId = document.getElementById('agentSelector').value;
+            
+            if (!userInput || !agentId) {
+                showToast('Please enter a message and select an agent', 'warning');
+                return;
+            }
+            
+            const startTime = Date.now();
+            const responseArea = document.getElementById('responseArea');
+            responseArea.innerHTML = '<div class="text-gray-400">Processing...</div>';
+            
+            try {
+                const response = await fetch(`${API_BASE}/agents/${agentId}/chat`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        message: userInput,
+                        model: document.getElementById('modelSelector').value,
+                        temperature: parseFloat(document.getElementById('temperatureSlider').value)
+                    })
+                });
+                
+                const result = await response.json();
+                const responseTime = Date.now() - startTime;
+                
+                // Update UI
+                responseArea.innerHTML = `
+                    <div class="text-green-400 font-medium mb-2">Agent Response:</div>
+                    <div class="text-gray-300">${result.response || result.content}</div>
+                    <div class="text-xs text-gray-500 mt-2">Response time: ${responseTime}ms</div>
+                `;
+                
+                document.getElementById('responseTime').textContent = `${responseTime}ms`;
+                document.getElementById('tokenCount').textContent = result.tokens_used || 'N/A';
+                
+                // Update conversation history
+                addToConversationHistory('user', userInput);
+                addToConversationHistory('agent', result.response || result.content);
+                updateConversationDisplay();
+                
+                // Update performance metrics
+                updatePerformanceMetrics(true, responseTime);
+                
+                // Clear input
+                document.getElementById('userInput').value = '';
+                
+            } catch (error) {
+                responseArea.innerHTML = `<div class="text-red-400">Error: ${error.message}</div>`;
+                updatePerformanceMetrics(false, Date.now() - startTime);
+                showToast('Failed to send message', 'error');
+            }
+        }
+
+        function addToConversationHistory(role, content) {
+            conversationHistory.push({
+                role: role,
+                content: content,
+                timestamp: new Date().toISOString()
+            });
+            
+            // Keep only last 20 messages
+            if (conversationHistory.length > 20) {
+                conversationHistory = conversationHistory.slice(-20);
+            }
+        }
+
+        function updateConversationDisplay() {
+            const historyContainer = document.getElementById('conversationHistory');
+            historyContainer.innerHTML = conversationHistory.map(msg => `
+                <div class="mb-2 p-2 ${msg.role === 'user' ? 'bg-blue-900/30' : 'bg-green-900/30'} rounded">
+                    <div class="text-xs font-medium ${msg.role === 'user' ? 'text-blue-400' : 'text-green-400'}">
+                        ${msg.role === 'user' ? 'You' : 'Agent'} • ${new Date(msg.timestamp).toLocaleTimeString()}
+                    </div>
+                    <div class="text-sm text-gray-300 mt-1">${msg.content.substring(0, 100)}${msg.content.length > 100 ? '...' : ''}</div>
+                </div>
+            `).join('') || '<div class="text-gray-500">No conversation history yet</div>';
+        }
+
+        async function testAllTools() {
+            if (!currentAgent) {
+                showToast('Please select an agent first', 'warning');
+                return;
+            }
+            
+            showToast('Testing all agent tools...', 'info');
+            
+            try {
+                const response = await fetch(`${API_BASE}/agents/${currentAgent.id}/test-tools`, {
+                    method: 'POST'
+                });
+                
+                const result = await response.json();
+                showToast(`Tool test completed: ${result.passed}/${result.total} tests passed`, 'success');
+                
+            } catch (error) {
+                showToast('Failed to test tools', 'error');
+            }
+        }
+
+        async function executeSelectedTool() {
+            const toolName = document.getElementById('toolSelector').value;
+            const params = document.getElementById('toolParams').value;
+            const agentId = document.getElementById('agentSelector').value;
+            
+            if (!toolName || !agentId) {
+                showToast('Please select a tool and agent', 'warning');
+                return;
+            }
+            
+            let parsedParams = {};
+            try {
+                parsedParams = JSON.parse(params || '{}');
+            } catch (e) {
+                showToast('Invalid JSON parameters', 'error');
+                return;
+            }
+            
+            const resultContainer = document.getElementById('toolResult');
+            resultContainer.innerHTML = '<div class="text-gray-400">Executing tool...</div>';
+            
+            try {
+                const response = await fetch(`${API_BASE}/agents/${agentId}/execute-tool`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        tool_name: toolName,
+                        parameters: parsedParams
+                    })
+                });
+                
+                const result = await response.json();
+                resultContainer.innerHTML = `
+                    <div class="text-green-400 font-medium mb-2">Tool Result:</div>
+                    <pre class="text-gray-300 text-sm bg-gray-900 p-2 rounded">${JSON.stringify(result, null, 2)}</pre>
+                `;
+                
+                showToast('Tool executed successfully', 'success');
+                
+            } catch (error) {
+                resultContainer.innerHTML = `<div class="text-red-400">Error: ${error.message}</div>`;
+                showToast('Tool execution failed', 'error');
+            }
+        }
+
+        function updatePerformanceMetrics(success, responseTime) {
+            performanceMetrics.totalRequests++;
+            performanceMetrics.totalResponseTime += responseTime;
+            
+            if (success) {
+                performanceMetrics.successfulRequests++;
+            }
+            
+            document.getElementById('totalRequests').textContent = performanceMetrics.totalRequests;
+            document.getElementById('avgResponseTime').textContent = `${Math.round(performanceMetrics.totalResponseTime / performanceMetrics.totalRequests)}ms`;
+            document.getElementById('successRate').textContent = `${Math.round((performanceMetrics.successfulRequests / performanceMetrics.totalRequests) * 100)}%`;
+        }
+
+        async function loadPerformanceMetrics() {
+            try {
+                const response = await fetch(`${API_BASE}/agents/performance`);
+                const metrics = await response.json();
+                
+                document.getElementById('activeSessions').textContent = metrics.active_sessions || 0;
+                
+            } catch (error) {
+                console.error('Failed to load performance metrics:', error);
+            }
+        }
+
+        async function clearAgentMemory() {
+            if (!currentAgent || !confirm('Are you sure you want to clear this agent\'s memory?')) {
+                return;
+            }
+            
+            try {
+                await fetch(`${API_BASE}/agents/${currentAgent.id}/clear-memory`, {
+                    method: 'POST'
+                });
+                
+                conversationHistory = [];
+                updateConversationDisplay();
+                showToast('Agent memory cleared', 'success');
+                
+            } catch (error) {
+                showToast('Failed to clear memory', 'error');
+            }
+        }
+
+        function exportMemory() {
+            const data = {
+                agent: currentAgent,
+                conversation_history: conversationHistory,
+                performance_metrics: performanceMetrics,
+                timestamp: new Date().toISOString()
+            };
+            
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `agent-memory-${currentAgent?.name || 'unknown'}-${Date.now()}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            
+            showToast('Memory exported successfully', 'success');
+        }
+
+        function updateTempValue() {
+            document.getElementById('tempValue').textContent = document.getElementById('temperatureSlider').value;
+        }
+
+        function refreshAllData() {
+            loadAgents();
+            loadPerformanceMetrics();
+            if (currentAgent) {
+                loadAgentDetails();
+            }
+            showToast('Data refreshed', 'success');
+        }
+
+        function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            toast.className = `fixed top-4 right-4 p-4 rounded-lg shadow-lg z-50 max-w-sm ${
+                type === 'success' ? 'bg-green-600' :
+                type === 'error' ? 'bg-red-600' :
+                type === 'warning' ? 'bg-yellow-600' : 'bg-blue-600'
+            } text-white`;
+            
+            toast.innerHTML = `
+                <div class="flex items-center justify-between">
+                    <span>${message}</span>
+                    <button onclick="this.parentElement.parentElement.remove()" class="ml-4">&times;</button>
+                </div>
+            `;
+            
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                if (toast.parentNode) toast.remove();
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

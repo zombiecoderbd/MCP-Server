@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>সিস্টেম মনিটরিং ও পরিচালনা প্রস্তাবনা | ZombieCoder MCP</title>
+    <style>
+        body {
+            font-family: 'Kalpurush', 'SolaimanLipi', Arial, sans-serif;
+            line-height: 1.8;
+            margin: 0;
+            padding: 30px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            border-bottom: 4px solid #3498db;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+        h2 {
+            color: #34495e;
+            border-left: 5px solid #3498db;
+            padding-left: 20px;
+            margin-top: 35px;
+            font-size: 1.8em;
+        }
+        h3 {
+            color: #2980b9;
+            margin-top: 25px;
+            font-size: 1.4em;
+        }
+        .feature-box {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border-left: 6px solid #2196f3;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .warning-box {
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border-left: 6px solid #ff9800;
+        }
+        .success-box {
+            background: linear-gradient(135deg, #e8f5e8 0%, #c8e6c9 100%);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border-left: 6px solid #4caf50;
+        }
+        ul, ol {
+            padding-left: 30px;
+        }
+        li {
+            margin: 12px 0;
+        }
+        code {
+            background: #f5f5f5;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            color: #e74c3c;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        .highlight {
+            background: #fff9c4;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        .status-ok { background-color: #22c55e; }
+        .status-warning { background-color: #eab308; }
+        .status-error { background-color: #ef4444; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧟 ZombieCoder MCP Server</h1>
+        <h2 style="text-align: center; border: none; color: #e74c3c; font-size: 1.5em;">
+            সিস্টেম মনিটরিং ও পরিচালনা প্রস্তাবনা
+        </h2>
+
+        <div class="success-box">
+            <strong>স্ট্যাটাস:</strong> ✅ সিস্টেম সফলভাবে চালু এবং মনিটরিংয়ের জন্য প্রস্তুত
+        </div>
+
+        <h2>১. লাইভ লগ ফিড পর্যবেক্ষণ ও বিশ্লেষণ</h2>
+        
+        <div class="feature-box">
+            <h3>📊 বর্তমান লগ স্থিতি:</h3>
+            
+            <table>
+                <tr>
+                    <th>Timestamp</th>
+                    <th>Level</th>
+                    <th>Component</th>
+                    <th>Message</th>
+                    <th>Details</th>
+                </tr>
+                <tr>
+                    <td><strong>সর্বশেষ কার্যকলাপ (8:40:09 PM)</strong></td>
+                    <td><span class="status-indicator status-ok"></span>INFO</td>
+                    <td>http-server</td>
+                    <td>HTTP Request: GET /api/logs - success</td>
+                    <td>রুটিন লগ ডেটা অ্যাক্সেস সফল</td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td><span class="status-indicator status-ok"></span>INFO</td>
+                    <td>http-server</td>
+                    <td>HTTP Request: GET /api/dashboard/stats - success</td>
+                    <td>ড্যাশবোর্ড পরিসংখ্যান অ্যাক্সেস সফল</td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td><span class="status-indicator status-ok"></span>INFO</td>
+                    <td>http-server</td>
+                    <td>HTTP Request: GET /api/connections - success</td>
+                    <td>সংযোগ ডেটা অ্যাক্সেস সফল</td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td><span class="status-indicator status-warning"></span>WARN</td>
+                    <td>http-server</td>
+                    <td><strong>HTTP Request: GET /api/agents - error</strong></td>
+                    <td><strong>এজেন্ট ডেটা অ্যাক্সেসে সমস্যা</strong></td>
+                </tr>
+                <tr>
+                    <td></td>
+                    <td><span class="status-indicator status-warning"></span>WARN</td>
+                    <td>http-server</td>
+                    <td><strong>HTTP Request: GET /api/agents - error</strong></td>
+                    <td><strong>এজেন্ট ডেটা অ্যাক্সেসে সমস্যা</strong></td>
+                </tr>
+            </table>
+
+            <h3>🔍 পর্যবেক্ষণ ও বিশ্লেষণ:</h3>
+            <ul>
+                <li><span class="highlight">সফল (INFO):</span> <code>/api/logs</code>, <code>/api/dashboard/stats</code>, এবং <code>/api/connections</code> রিকোয়েস্টগুলি নিয়মিতভাবে সফল হচ্ছে</li>
+                <li><span class="highlight" style="background: #ffebee;">সমস্যা (WARN/Error):</span> <code>/api/agents</code> রিকোয়েস্টটি বারবার ব্যর্থ হচ্ছে</li>
+                <li><span class="highlight">প্রভাব:</span> এই ত্রুটি সরাসরি এজেন্ট-সম্পর্কিত কার্যকারিতাকে প্রভাবিত করছে</li>
+            </ul>
+        </div>
+
+        <div class="warning-box">
+            <h3>⚡ তাৎক্ষণিক সমাধান ও উন্নয়ন প্রস্তাবনা:</h3>
+            
+            <h4>১. এজেন্ট API ত্রুটি সমাধান:</h4>
+            <ul>
+                <li><strong>অবিলম্বে কাজ:</strong> <code>/api/agents</code> এন্ডপয়েন্টটি যাচাই এবং সংশোধন করা প্রয়োজন</li>
+                <li><strong>প্রাথমিক ডায়াগনোস্টিক:</strong> API endpoint এর কোড পর্যালোচনা এবং ডাটাবেইস কানেকশন চেক করা</li>
+                <li><strong>লগিং উন্নতি:</strong> বিস্তারিত এরর লগিং যোগ করা</li>
+            </ul>
+
+            <h4>২. সুইফট অ্যালার্ট ইমপ্লিমেন্টেশন:</h4>
+            <ul>
+                <li><strong>বর্তমান সমস্যা:</strong> প্রচলিত ব্রাউজার-ভিত্তিক "localhost:3001 says" নোটিফিকেশন</li>
+                <li><strong>প্রস্তাবিত সমাধান:</strong> আধুনিক এবং ব্যবহারকারী-বান্ধব "সুইফট অ্যালার্ট" সিস্টেম</li>
+                <li><strong>সুবিধাসমূহ:</strong>
+                    <ul>
+                        <li>ব্যবহারকারীর অভিজ্ঞতা উন্নত হবে</li>
+                        <li>নোটিফিকেশনের ব্র্যান্ডিং বজায় থাকবে</li>
+                        <li>সার্ভার রিস্টার্টের মতো গুরুত্বপূর্ণ ক্রিয়াকলাপের জন্য আদর্শ</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <h2>২. সংযোগ পর্যবেক্ষণ (Connection Monitoring)</h2>
+
+        <div class="feature-box">
+            <h3>📊 বর্তমান সংযোগ স্থিতি:</h3>
+            
+            <table>
+                <tr>
+                    <th>মেট্রিক</th>
+                    <th style="text-align: center;">মান</th>
+                </tr>
+                <tr>
+                    <td><strong>Total Connections</strong></td>
+                    <td style="text-align: center;"><span class="highlight">3</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Active Connections</strong></td>
+                    <td style="text-align: center;"><span class="highlight" style="background: #ffebee;">0</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Connection Types</strong></td>
+                    <td style="text-align: center;">1 (stdio)</td>
+                </tr>
+            </table>
+
+            <h3>📋 সাম্প্রতিক সংযোগসমূহ:</h3>
+            
+            <table>
+                <tr>
+                    <th>Timestamp</th>
+                    <th>Type</th>
+                    <th>Status</th>
+                    <th>IP Address</th>
+                    <th>User Agent</th>
+                    <th>Details</th>
+                </tr>
+                <tr>
+                    <td>1/29/2026, 8:12:47 PM</td>
+                    <td>stdio</td>
+                    <td>connected</td>
+                    <td>localhost</td>
+                    <td>mcp-client</td>
+                    <td>MCP server initialized</td>
+                </tr>
+                <tr>
+                    <td>1/29/2026, 8:12:13 PM</td>
+                    <td>stdio</td>
+                    <td>connected</td>
+                    <td>localhost</td>
+                    <td>mcp-client</td>
+                    <td>MCP server initialized</td>
+                </tr>
+                <tr>
+                    <td>1/29/2026, 7:54:57 PM</td>
+                    <td>stdio</td>
+                    <td>connected</td>
+                    <td>localhost</td>
+                    <td>mcp-client</td>
+                    <td>MCP server initialized</td>
+                </tr>
+            </table>
+
+            <h3>🔍 পর্যবেক্ষণ ও বিশ্লেষণ:</h3>
+            <ul>
+                <li><span class="highlight">সমস্যা:</span> মোট ৩টি সংযোগ দেখাচ্ছে, কিন্তু সক্রিয় সংযোগের সংখ্যা ০</li>
+                <li><span class="highlight">সম্ভাব্য কারণসমূহ:</span>
+                    <ul>
+                        <li>সংযোগগুলি দ্রুত বন্ধ হয়ে যাচ্ছে</li>
+                        <li>সক্রিয় হিসেবে সঠিকভাবে ট্র্যাক করা হচ্ছে না</li>
+                        <li>অ্যাডমিন প্যানেলে সক্রিয় অ্যাডমিন কানেকশন অনুপস্থিত</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <div class="warning-box">
+            <h3>⚡ উন্নয়ন প্রস্তাবনা:</h3>
+            
+            <h4>১. অ্যাক্টিভ কানেকশন ট্র্যাকিং নিশ্চিতকরণ:</h4>
+            <ul>
+                <li><strong>অবিলম্বে কাজ:</strong> 'Active Connections' মেট্রিকটি সঠিকভাবে কাজ করছে কিনা যাচাই করতে হবে</li>
+                <li><strong>প্রাথমিক ফোকাস:</strong> অ্যাডমিন সেশনগুলি সঠিকভাবে ট্র্যাক করা হচ্ছে কিনা</li>
+                <li><strong>পরীক্ষামূলক পদক্ষেপ:</strong> কানেকশন লাইফসাইকেল মনিটরিং যোগ করা</li>
+            </ul>
+
+            <h4>২. সার্ভার রেসপন্স বর্ণনা:</h4>
+            <ul>
+                <li><strong>প্রয়োজনীয়তা:</strong> সার্ভার থেকে ক্লায়েন্টকে (যেমন অ্যাডমিন প্যানেল) দেওয়া রেসপন্সগুলো সুনিশ্চিতভাবে লগিং বা স্টেট ম্যানেজমেন্টে বর্ণনা করা</li>
+                <li><strong>বাস্তবায়ন:</strong> বিস্তারিত রেসপন্স লগিং সিস্টেম যোগ করা</li>
+            </ul>
+        </div>
+
+        <h2>৩. এজেন্টিং এবং ল্যাংচেইন ইন্টিগ্রেশন</h2>
+
+        <div class="feature-box">
+            <h3>📊 বর্তমান ফিল্টার অপশন:</h3>
+            
+            <table>
+                <tr>
+                    <th>অপশন</th>
+                    <th>বর্তমান মান</th>
+                </tr>
+                <tr>
+                    <td>Agent Type</td>
+                    <td>Analysis Agents</td>
+                </tr>
+                <tr>
+                    <td>Time Range</td>
+                    <td>Real-time</td>
+                </tr>
+                <tr>
+                    <td>Metric Type</td>
+                    <td>All Metrics</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="warning-box">
+            <h3>⚡ উন্নয়ন প্রস্তাবনা:</h3>
+            
+            <h4>১. ডাইনামিক ফিল্টারিং:</h4>
+            <ul>
+                <li><strong>প্রয়োজনীয়তা:</strong> বর্তমান ফিল্টারিং অপশনগুলি (Agent Type, Time Range, Metric Type) ডাইনামিক করতে হবে</li>
+                <li><strong>সুবিধা:</strong> ব্যবহারকারীরা তাদের প্রয়োজন অনুযায়ী এজেন্ট ডেটা ফিল্টার করতে পারবে</li>
+                <li><strong>বাস্তবায়ন:</strong> রিয়েল-টাইম ফিল্টারিং UI যোগ করা</li>
+            </ul>
+
+            <h4>২. LangChain এজেন্ট ইন্টিগ্রেশন:</h4>
+            <ul>
+                <li><strong>উদ্দেশ্য:</strong> LangChain ভিত্তিক এজেন্টকে সরাসরি ইনক্লুড করার অনুমতি দেওয়া</li>
+                <li><strong>প্রয়োজনীয় সাপোর্ট:</strong>
+                    <ul>
+                        <li>LangChain এজেন্টের কনফিগারেশন সাপোর্ট</li>
+                        <li>রানটাইম পরিবেশের জন্য বিশেষ সাপোর্ট</li>
+                        <li>এজেন্ট কনফিগারেশন UI যোগ করা</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <h2>৪. ডাটাবেস/মেমোরি ব্যবস্থাপনা</h2>
+
+        <div class="feature-box">
+            <h3>🚀 প্রস্তাবিত নতুন অ্যাডমিন পেজ ("ডাটাবেস" বা "মেমোরি"):</h3>
+            
+            <h4>প্রস্তাবিত কার্যকারিতাসমূহ:</h4>
+            
+            <ol>
+                <li><strong>স্টোর হওয়া ডেটা ক্লিন করা:</strong>
+                    <ul>
+                        <li>মেমোরি বা ডাটাবেসে স্টোর হওয়া অপ্রয়োজনীয় ডেটা ক্লিন করার ক্ষমতা</li>
+                        <li>স্বয়ংক্রিয় ক্লিনআপ স্কিডিউলিং</li>
+                        <li>ম্যানুয়াল ক্লিনআপ অপশন</li>
+                    </ul>
+                </li>
+                
+                <li><strong>ডেটা এক্সপোর্ট:</strong>
+                    <ul>
+                        <li>সিস্টেম ডেটা, লগস, বা মেমোরি স্টেট এক্সপোর্ট করার অপশন</li>
+                        <li>বিভিন্ন ফরম্যাটে (JSON, CSV, SQL) এক্সপোর্ট</li>
+                        <li>ফিল্টার করে এক্সপোর্ট করার ক্ষমতা</li>
+                    </ul>
+                </li>
+                
+                <li><strong>ডেটা ব্যাকআপ:</strong>
+                    <ul>
+                        <li>একটি সহজ এবং নির্ভরযোগ্য উপায়ে ডাটাবেসের ব্যাকআপ নেওয়ার কার্যকারিতা</li>
+                        <li>স্বয়ংক্রিয় ব্যাকআপ স্কিডিউলিং</li>
+                        <li>ব্যাকআপ রিস্টোর ক্ষমতা</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+
+        <h2>৫. ওলামা মডেল ও এমবেডিং কনফিগারেশন</h2>
+
+        <div class="warning-box">
+            <h3>⚠️ ওলামা সংক্রান্ত সমস্যা:</h3>
+            
+            <h4>বর্তমান সমস্যা:</h4>
+            <ul>
+                <li><code>sahon@sahon-All-Series:~$ ollama run glm-4.7:cloud</code> → <span class="highlight">Error: 401 Unauthorized</span></li>
+                <li><code>sahon@sahon-All-Series:~$ ollama run glm-4.6:cloud</code> → <span class="highlight">Error: 401 Unauthorized</span></li>
+            </ul>
+            
+            <h4>সম্ভাব্য কারণ ও সমাধান:</h4>
+            <ul>
+                <li><strong>কারণ:</strong> ওলামা সার্ভার বা কনফিগারেশনে অথেনটিকেশন টোকেন বা অ্যাক্সেস পারমিশন অনুপস্থিত বা ভুলভাবে কনফিগার করা</li>
+                <li><strong>সমাধান:</strong> ক্লাউড মডেলগুলির জন্য অথেনটিকেশন নিশ্চিত করতে হবে</li>
+            </ul>
+        </div>
+
+        <div class="feature-box">
+            <h3>🔄 একাধিক মডেল ব্যবস্থাপনা ও নির্বাচন:</h3>
+            
+            <h4>বর্তমান সিস্টেমে উপস্থিত মডেলসমূহ:</h4>
+            <ul>
+                <li><code>nomic-embed-text:latest</code></li>
+                <li><code>qwen2.5:1.5b</code></li>
+            </ul>
+            
+            <h4>প্রস্তাবিত নির্বাচন পদ্ধতি:</h4>
+            
+            <ol>
+                <li><strong>ড্রপডাউন মডেল নির্বাচক:</strong>
+                    <ul>
+                        <li>ইউজার ইন্টারফেসে (এডিটর বা কনফিগারেশন প্যানেলে) স্পষ্ট ড্রপডাউন মেনু</li>
+                        <li>প্রতিটি নির্দিষ্ট টাস্কের জন্য মডেল নির্বাচন করার সুবিধা</li>
+                        <li>উদাহরণ: চ্যাটিং, কোড জেনারেশন</li>
+                    </ul>
+                </li>
+                
+                <li><strong>টাস্ক-ভিত্তিক ডিফল্ট:</strong>
+                    <ul>
+                        <li>সিস্টেম স্বয়ংক্রিয়ভাবে টাস্কের প্রকৃতির উপর ভিত্তি করে সেরা মডেল সেট করবে</li>
+                        <li>উদাহরণ: কোডিং টাস্কের জন্য <code>qwen3-coder</code> ব্যবহার</li>
+                    </ul>
+                </li>
+                
+                <li><strong>এজেন্ট কনফিগারেশন:</strong>
+                    <ul>
+                        <li>LangChain বা অন্যান্য এজেন্ট কনফিগারেশনে স্পষ্টভাবে মডেল উল্লেখ</li>
+                        <li>কনফিগারেশন ফাইলে মডেল স্পেসিফিকেশন</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+
+        <div class="feature-box">
+            <h3>🔍 এমবেডিং মডেল নির্বাচন:</h3>
+            
+            <h4>প্রশ্ন:</h4>
+            <p>এমবেডিং এর জন্য <code>nomic-embed-text:latest</code> নাকি "Custom Light Embedding" ব্যবহার করা সবথেকে ভালো হবে?</p>
+            
+            <h4>উত্তর ও বিশ্লেষণ:</h4>
+            
+            <table>
+                <tr>
+                    <th>মডেল</th>
+                    <th>সুবিধা</th>
+                    <th>অসুবিধা</th>
+                </tr>
+                <tr>
+                    <td><strong>nomic-embed-text:latest</strong></td>
+                    <td>
+                        <ul>
+                            <li><strong>পারফরম্যান্স ও সরলতা:</strong> বহুল ব্যবহৃত, সুপ্রতিষ্ঠিত মডেল</li>
+                            <li><strong>গুণমান:</strong> উচ্চ মানের ভেক্টর এমবেডিং</li>
+                            <li><strong>RAG এর জন্য কার্যকর:</strong> রাগের ক্ষেত্রে অত্যন্ত কার্যকর</li>
+                        </ul>
+                    </td>
+                    <td>
+                        <ul>
+                            <li><strong>রিসোর্স ব্যবহার:</strong> তুলনামূলকভাবে বড় মডেল (274 MB)</li>
+                            <li><strong>সীমিত রিসোর্স:</strong> অতিরিক্ত মেমোরি এবং CPU ব্যবহার</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>Custom Light Embedding</strong></td>
+                    <td>
+                        <ul>
+                            <li><strong>গতি ও দক্ষতা:</strong> দ্রুত এমবেডিং তৈরি</li>
+                            <li><strong>মেমোরি ব্যবহার:</strong> কম মেমোরি ব্যবহার</li>
+                            <li><strong>বিশেষভাবে অপটিমাইজড:</strong> ছোট মডেল</li>
+                        </ul>
+                    </td>
+                    <td>
+                        <ul>
+                            <li><strong>গুণমান ঝুঁকি:</strong> জেনেরিক মডেলের চেয়ে কম গুণমান</li>
+                            <li><strong>নির্ভুলতা:</strong> ভেক্টর সার্চের নির্ভুলতাকে প্রভাবিত করতে পারে</li>
+                            <li><strong>যাচাই প্রয়োজন:</strong> ব্যবহারকারীর চাহিদা পূরণে বিশেষ ক্ষমতা যাচাই</li>
+                        </ul>
+                    </td>
+                </tr>
+            </table>
+            
+            <h4>উপসংহার:</h4>
+            <ul>
+                <li><strong>প্রথম পছন্দ:</strong> যদি <code>nomic-embed-text:latest</code> সিস্টেমের রিসোর্স সীমাবদ্ধতা অতিক্রম না করে, এর উচ্চ গুণমানের কারণে এটি ব্যবহার করা ভালো</li>
+                <li><strong>বিকল্প সমাধান:</strong> যদি রিসোর্স সংরক্ষণ প্রধান উদ্বেগ হয়, <strong>"Custom Light Embedding"</strong> মডেলটির কার্যকারিতা যাচাই করে ব্যবহার করা</li>
+                <li><strong>প্রয়োজনীয় কনফিগারেশন:</strong> মডেল নির্বাচনের জন্য কনফিগারেশন অপশন থাকা</li>
+            </ul>
+        </div>
+
+    </div>
+</body>
+</html>

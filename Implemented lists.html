@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZombieCoder MCP Server - বাস্তবায়ন ডকুমেন্টেশন</title>
+    <style>
+        body {
+            font-family: 'Kalpurush', 'SolaimanLipi', Arial, sans-serif;
+            line-height: 1.8;
+            margin: 0;
+            padding: 30px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            border-bottom: 4px solid #3498db;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+        h2 {
+            color: #34495e;
+            border-left: 5px solid #3498db;
+            padding-left: 20px;
+            margin-top: 35px;
+            font-size: 1.8em;
+        }
+        h3 {
+            color: #2980b9;
+            margin-top: 25px;
+            font-size: 1.4em;
+        }
+        .feature-box {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border-left: 6px solid #2196f3;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .command-box {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+        }
+        .success-box {
+            background: linear-gradient(135deg, #e8f5e8 0%, #c8e6c9 100%);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border-left: 6px solid #4caf50;
+        }
+        .warning-box {
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border-left: 6px solid #ff9800;
+        }
+        ul, ol {
+            padding-left: 30px;
+        }
+        li {
+            margin: 12px 0;
+        }
+        code {
+            background: #f5f5f5;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            color: #e74c3c;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        .highlight {
+            background: #fff9c4;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧟 ZombieCoder MCP Server</h1>
+        <h2 style="text-align: center; border: none; color: #e74c3c; font-size: 1.5em;">
+            "যেখানে কোড ও কথা বলে" - বাস্তবায়ন ডকুমেন্টেশন
+        </h2>
+
+        <div class="success-box">
+            <strong>স্ট্যাটাস:</strong> ✅ সার্ভার সফলভাবে চালু হয়েছে এবং Qoder এর সাথে সংযুক্ত হয়েছে
+        </div>
+
+        <h2>১. প্রকল্পের অবস্থান এবং স্টার্টআপ কমান্ড</h2>
+        
+        <div class="feature-box">
+            <h3>📁 প্রকল্পের অবস্থান:</h3>
+            <code>/home/sahon/mcp-server/zombiecoder-mcp-server</code>
+            
+            <h3>⚡ স্টার্টআপ কমান্ডগুলি:</h3>
+            
+            <div class="command-box">
+# প্রথমবার প্রকল্প ডিরেক্টরিতে যান
+cd /home/sahon/mcp-server/zombiecoder-mcp-server
+
+# ডিপেন্ডেন্সি ইন্সটল করুন (প্রথমবারের জন্য)
+npm install
+
+# সার্ভার স্টার্ট করুন
+npm start
+
+# অথবা ডেভেলপমেন্ট মোডে
+npm run dev
+            </div>
+            
+            <h3>🔄 সার্ভার ম্যানেজমেন্ট কমান্ড:</h3>
+            
+            <div class="command-box">
+# চলমান সার্ভার বন্ধ করতে
+Ctrl + C
+
+# ব্যাকগ্রাউন্ডে চালানোর জন্য
+nohup npm start &
+
+# প্রসেস খুঁজে বার করতে
+ps aux | grep "zombiecoder"
+
+# নির্দিষ্ট প্রসেস বন্ধ করতে
+kill -9 [process_id]
+            </div>
+        </div>
+
+        <h2>২. বাস্তবায়ন করা বিষয়গুলি</h2>
+
+        <div class="feature-box">
+            <h3>✅ সম্পূর্ণ বাস্তবায়ন:</h3>
+            <ul>
+                <li><strong>Node.js MCP সার্ভার:</strong> STDIO ট্রান্সপোর্ট সহ পূর্ণ কার্যকরী সার্ভার</li>
+                <li><strong>SQLite ডাটাবেইস:</strong> রিয়েল-টাইম লগিং এবং ডাটা সংরক্ষণ</li>
+                <li><strong>রিয়েল-টাইম লগিং সিস্টেম:</strong> Winston লগার এবং ডাটাবেইস সংরক্ষণ</li>
+                <li><strong>ডায়নামিক অ্যাডমিন প্যানেল:</strong> ওয়েব ভিত্তিক ইন্টারফেস</li>
+                <li><strong>REST API:</strong> অ্যাডমিন প্যানেলের জন্য পূর্ণ এপিআই</li>
+                <li><strong>Qoder ইন্টিগ্রেশন:</strong> MCP কনফিগারেশন ফাইল</li>
+            </ul>
+        </div>
+
+        <h2>৩. উপলব্ধ ফিচারসমূহ</h2>
+
+        <div class="feature-box">
+            <h3>🤖 MCP টুলসমূহ:</h3>
+            <ol>
+                <li><strong>analyze-code:</strong> কোড বিশ্লেষণ এবং উন্নতি পরামর্শ</li>
+                <li><strong>generate-documentation:</strong> স্বয়ংক্রিয় ডকুমেন্টেশন তৈরি</li>
+                <li><strong>find-bugs:</strong> বাগ এবং নিরাপত্তা দুর্বলতা সনাক্তকরণ</li>
+                <li><strong>create-project-structure:</strong> প্রজেক্ট স্ট্রাকচার তৈরি</li>
+                <li><strong>generate-readme:</strong> README ফাইল জেনারেশন</li>
+                <li><strong>format-code:</strong> কোড ফরম্যাটিং</li>
+                <li><strong>convert-code:</strong> ভাষা/ফ্রেমওয়ার্ক রূপান্তর</li>
+                <li><strong>explain-code:</strong> কোড ব্যাখ্যা</li>
+            </ol>
+
+            <h3>📊 অ্যাডমিন প্যানেল ফিচারসমূহ:</h3>
+            <ul>
+                <li><strong>রিয়েল-টাইম ড্যাশবোর্ড:</strong> লাইভ পরিসংখ্যান এবং চার্ট</li>
+                <li><strong>লগ মনিটরিং:</strong> ফিল্টারযুক্ত রিয়েল-টাইম লগ ভিউয়ার</li>
+                <li><strong>কানেকশন ট্র্যাকিং:</strong> কানেকশন স্ট্যাটাস মনিটরিং</li>
+                <li><strong>কনফিগারেশন:</strong> ডায়নামিক সেটিংস ম্যানেজমেন্ট</li>
+                <li><strong>পারফরমেন্স মেট্রিক্স:</strong> সার্ভার পারফরমেন্স ট্র্যাকিং</li>
+            </ul>
+        </div>
+
+        <h2>৪. ব্যবহৃত প্রোগ্রামিং ভাষা এবং টেকনোলজি</h2>
+
+        <div class="feature-box">
+            <h3>💻 প্রধান টেকনোলজিসমূহ:</h3>
+            <table>
+                <tr>
+                    <th>ক্যাটেগরি</th>
+                    <th>টেকনোলজি</th>
+                    <th>ব্যবহারের উদ্দেশ্য</th>
+                </tr>
+                <tr>
+                    <td><strong>ভাষা</strong></td>
+                    <td>Node.js (JavaScript)</td>
+                    <td>মূল সার্ভার লজিক</td>
+                </tr>
+                <tr>
+                    <td><strong>MCP SDK</strong></td>
+                    <td>@modelcontextprotocol/sdk</td>
+                    <td>MCP প্রোটোকল ইমপ্লিমেন্টেশন</td>
+                </tr>
+                <tr>
+                    <td><strong>ডাটাবেইস</strong></td>
+                    <td>SQLite3</td>
+                    <td>ডাটা সংরক্ষণ এবং লগিং</td>
+                </tr>
+                <tr>
+                    <td><strong>ওয়েব ফ্রেমওয়ার্ক</strong></td>
+                    <td>Express.js</td>
+                    <td>REST API সার্ভার</td>
+                </tr>
+                <tr>
+                    <td><strong>লগিং</strong></td>
+                    <td>Winston</td>
+                    <td>অ্যাডভান্সড লগিং সিস্টেম</td>
+                </tr>
+                <tr>
+                    <td><strong>ফ্রন্টএন্ড</strong></td>
+                    <td>HTML5, CSS3, JavaScript</td>
+                    <td>অ্যাডমিন প্যানেল</td>
+                </tr>
+            </table>
+        </div>
+
+        <h2>৫. আপডেট করা লজিকসমূহ</h2>
+
+        <div class="feature-box">
+            <h3>🔄 উন্নত করা লজিকসমূহ:</h3>
+            <ul>
+                <li><strong>গ্রেসফুল শাটডাউন:</strong> ডাটাবেইস কানেকশন প্রপারলি ক্লোজ করা</li>
+                <li><strong>এরর হ্যান্ডলিং:</strong> রবাস্ট এরর ম্যানেজমেন্ট সিস্টেম</li>
+                <li><strong>মেমরি ম্যানেজমেন্ট:</strong> কার্যকর মেমরি ব্যবহার</li>
+                <li><strong>কনকারেন্সি হ্যান্ডলিং:</strong> মাল্টিপল কানেকশন ম্যানেজ</li>
+                <li><strong>ডাটা ভ্যালিডেশন:</strong> ইনপুট ভ্যালিডেশন এবং স্যানিটাইজেশন</li>
+                <li><strong>লগ রোটেশন:</strong> স্বয়ংক্রিয় লগ ক্লিনআপ সিস্টেম</li>
+            </ul>
+        </div>
+
+        <h2>৬. ডায়নামিক অ্যাডমিন প্যানেল পেজসমূহ</h2>
+
+        <div class="feature-box">
+            <h3>🌐 কার্যকর ডায়নামিক পেজসমূহ:</h3>
+            
+            <h4>১. ড্যাশবোর্ড (dashboard.html):</h4>
+            <ul>
+                <li>রিয়েল-টাইম পারফরমেন্স চার্ট</li>
+                <li>লাইভ সার্ভার স্ট্যাটিস্টিক্স</li>
+                <li>অপারেশন সাকসেস রেট ট্র্যাকিং</li>
+                <li>মেমরি এবং আপটাইম মনিটরিং</li>
+                <li>৫ সেকেন্ড ইন্টারভালে অটো-রিফ্রেশ</li>
+            </ul>
+
+            <h4>২. রিয়েল-টাইম লগস (logs-realtime.html):</h4>
+            <ul>
+                <li>লাইভ লগ স্ট্রিমিং</li>
+                <li>লেভেল এবং কম্পোনেন্ট ফিল্টারিং</li>
+                <li>রিয়েল-টাইম স্ট্যাটিস্টিক্স</li>
+                <li>লগ ডিটেইলস ভিউয়ার</li>
+                <li>৩ সেকেন্ড ইন্টারভালে অটো-রিফ্রেশ</li>
+            </ul>
+
+            <h4>৩. কানেকশন মনিটর (connections-dynamic.html):</h4>
+            <ul>
+                <li>লাইভ কানেকশন স্ট্যাটাস</li>
+                <li>কানেকশন টাইপ ডিস্ট্রিবিউশন চার্ট</li>
+                <li>আইপি এবং ইউজার এজেন্ট ট্র্যাকিং</li>
+                <li>কানেকশন হিস্টোরি টেবিল</li>
+                <li>৫ সেকেন্ড ইন্টারভালে অটো-রিফ্রেশ</li>
+            </ul>
+
+            <h4>৪. কনফিগারেশন (config-dynamic.html):</h4>
+            <ul>
+                <li>ডায়নামিক সেটিংস ম্যানেজমেন্ট</li>
+                <li>রিয়েল-টাইম কনফিগারেশন ভিউয়ার</li>
+                <li>সেটিংস সেভ/রিসেট ফাংশনালিটি</li>
+                <li>কানেকশন টেস্টিং</li>
+                <li>সার্ভার রিস্টার্ট অপশন</li>
+            </ul>
+        </div>
+
+        <h2>৭. Qoder এর সাথে সংযোগ পদ্ধতি</h2>
+
+        <div class="feature-box">
+            <h3>🔗 Qoder MCP কনফিগারেশন:</h3>
+            
+            <h4>কনফিগারেশন ফাইল অবস্থান:</h4>
+            <code>/home/sahon/.config/Qoder/SharedClientCache/mcp.json</code>
+            
+            <h4>কনফিগারেশন কন্টেন্ট:</h4>
+            <div class="command-box">
+{
+  "mcpServers": {
+    "zombiecoder": {
+      "command": "node",
+      "args": ["/home/sahon/mcp-server/zombiecoder-mcp-server/src/index.js"],
+      "env": {
+        "NODE_ENV": "production"
+      }
+    }
+  }
+}
+            </div>
+            
+            <h4>Qoder এ সংযোগ পদ্ধতি:</h4>
+            <ol>
+                <li>Qoder IDE খুলুন</li>
+                <li>সেটিংস (Ctrl/Cmd + ,) এ যান</li>
+                <li>MCP সেকশনে যান</li>
+                <li>নতুন সার্ভার যোগ করুন</li>
+                <li>উপরের কনফিগারেশন যোগ করুন</li>
+                <li>Agent মোডে সুইচ করুন</li>
+                <li>টুল ব্যবহার করুন</li>
+            </ol>
+        </div>
+
+        <h2>৮. টেস্টিং এবং ভ্যালিডেশন</h2>
+
+        <div class="feature-box">
+            <h3>🧪 বর্তমান টেস্ট স্ট্যাটাস:</h3>
+            
+            <div class="success-box">
+                <h4>✅ সফলভাবে টেস্ট করা হয়েছে:</h4>
+                <ul>
+                    <li><strong>MCP সার্ভার স্টার্টআপ:</strong> ✅ সফল</li>
+                    <li><strong>STDIO কানেকশন:</strong> ✅ সফল</li>
+                    <li><strong>ডাটাবেইস ইনিশিয়ালাইজেশন:</strong> ✅ সফল</li>
+                    <li><strong>লগিং সিস্টেম:</strong> ✅ সফল</li>
+                    <li><strong>REST API এন্ডপয়েন্টস:</strong> ✅ সফল</li>
+                    <li><strong>অ্যাডমিন প্যানেল পেজসমূহ:</strong> ✅ সফল</li>
+                    <li><strong>Qoder কনফিগারেশন:</strong> ✅ প্রস্তুত</li>
+                </ul>
+            </div>
+            
+            <h4>🔄 টেস্ট কমান্ডসমূহ:</h4>
+            <div class="command-box">
+# হেলথ চেক
+curl http://localhost:3001/api/health
+
+# ড্যাশবোর্ড স্ট্যাটস
+curl http://localhost:3001/api/dashboard/stats
+
+# লগস ভিউ
+curl http://localhost:3001/api/logs?limit=10
+
+# কানেকশনস
+curl http://localhost:3001/api/connections?limit=5
+            </div>
+        </div>
+
+        <h2>৯. অ্যাডমিন প্যানেল অ্যাক্সেস</h2>
+
+        <div class="feature-box">
+            <h3>🌐 ওয়েব ইন্টারফেস অ্যাক্সেস:</h3>
+            <ul>
+                <li><strong>ড্যাশবোর্ড:</strong> <code>http://localhost:3001/admin</code></li>
+                <li><strong>রিয়েল-টাইম লগস:</strong> <code>http://localhost:3001/admin/logs-realtime.html</code></li>
+                <li><strong>কানেকশন মনিটর:</strong> <code>http://localhost:3001/admin/connections-dynamic.html</code></li>
+                <li><strong>কনফিগারেশন:</strong> <code>http://localhost:3001/admin/config-dynamic.html</code></li>
+            </ul>
+            
+            <div class="warning-box">
+                <strong>গুরুত্বপূর্ণ:</strong> অ্যাডমিন প্যানেল শুধুমাত্র লোকাল নেটওয়ার্ক থেকে অ্যাক্সেসযোগ্য
+            </div>
+        </div>
+
+        <h2>১০. ট্রাবলশুটিং</h2>
+
+        <div class="feature-box">
+            <h3>🔧 সাধারণ সমস্যা সমাধান:</h3>
+            
+            <table>
+                <tr>
+                    <th>সমস্যা</th>
+                    <th>সমাধান</th>
+                </tr>
+                <tr>
+                    <td>পোর্ট 3001 ব্যস্ত</td>
+                    <td><code>lsof -i :3001</code> দিয়ে প্রসেস খুঁজুন এবং <code>kill -9 [PID]</code></td>
+                </tr>
+                <tr>
+                    <td>MCP কানেকশন ফেইল</td>
+                    <td>Qoder কনফিগারেশন পাথ চেক করুন এবং ফাইল পারমিশন ভ্যালিডেট করুন</td>
+                </tr>
+                <tr>
+                    <td>ডাটাবেইস এরর</td>
+                    <td><code>/home/sahon/mcp-server/zombiecoder-mcp-server/database/</code> ডিরেক্টরির রাইট পারমিশন চেক করুন</td>
+                </tr>
+                <tr>
+                    <td>লগ ফাইল লিখতে পারছে না</td>
+                    <td><code>/home/sahon/mcp-server/zombiecoder-mcp-server/logs/</code> ডিরেক্টরির পারমিশন চেক করুন</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="success-box">
+            <h3 style="margin-top: 0;">🎉 প্রকল্প সমাপ্তি:</h3>
+            <p>ZombieCoder MCP Server সফলভাবে বাস্তবায়ন করা হয়েছে যা Qoder IDE এর সাথে সংযুক্ত হয়ে রিয়েল-টাইম লগিং, ডায়নামিক অ্যাডমিন প্যানেল, এবং অ্যাডভান্সড MCP টুলসমূহ প্রদান করে। সার্ভারটি "যেখানে কোড ও কথা বলে" এই ট্যাগলাইনের সাথে সম্পূর্ণ কার্যকরী এবং প্রস্তুত ব্যবহারের জন্য।</p>
+        </div>
+    </div>
+</body>
+</html>

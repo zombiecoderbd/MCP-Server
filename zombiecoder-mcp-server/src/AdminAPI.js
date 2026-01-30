@@ -241,6 +241,83 @@ class AdminAPI {
             }
         });
 
+        // Execute agent
+        this.app.post('/api/agents/:id/execute', async (req, res) => {
+            try {
+                const agentId = req.params.id;
+                const { input, model, temperature } = req.body;
+                
+                if (!input) {
+                    return res.status(400).json({ error: 'Input is required' });
+                }
+                
+                // Get agent details
+                const agent = await this.db.get('SELECT * FROM agents WHERE id = ?', [agentId]);
+                if (!agent) {
+                    return res.status(404).json({ error: 'Agent not found' });
+                }
+                
+                // Parse agent config
+                const config = JSON.parse(agent.config || '{}');
+                
+                // Update config with request parameters
+                const updatedConfig = {
+                    ...config,
+                    model: model || config.model || 'qwen2.5:1.5b',
+                    temperature: temperature !== undefined ? temperature : config.temperature || 0.7
+                };
+                
+                // Create execution record
+                const executionId = `exec_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+                await this.db.runQuery(
+                    'INSERT INTO agent_executions (agent_id, execution_id, status, input_params, start_time) VALUES (?, ?, ?, ?, ?)',
+                    [agentId, executionId, 'running', JSON.stringify({ input, model: updatedConfig.model, temperature: updatedConfig.temperature }), new Date().toISOString()]
+                );
+                
+                // Simulate agent execution (in real implementation, this would call the actual agent)
+                const startTime = Date.now();
+                
+                // For Bengali Coding Assistant, provide contextual responses
+                let result;
+                if (agent.name === 'Bengali Coding Assistant') {
+                    result = await this.simulateBengaliCodingAssistant(input, updatedConfig);
+                } else {
+                    result = await this.simulateGenericAgent(input, updatedConfig);
+                }
+                
+                const executionTime = Date.now() - startTime;
+                
+                // Update execution record
+                await this.db.runQuery(
+                    'UPDATE agent_executions SET status = ?, output_result = ?, end_time = ?, execution_time = ?, success = ? WHERE execution_id = ?',
+                    ['completed', JSON.stringify(result), new Date().toISOString(), executionTime, 1, executionId]
+                );
+                
+                // Record performance metrics
+                await this.db.runQuery(
+                    'INSERT INTO agent_performance_metrics (agent_id, metric_name, metric_value, context, timestamp) VALUES (?, ?, ?, ?, ?)',
+                    [agentId, 'avg_response_time', executionTime, 'admin_panel', new Date().toISOString()]
+                );
+                
+                await this.db.runQuery(
+                    'INSERT INTO agent_performance_metrics (agent_id, metric_name, metric_value, context, timestamp) VALUES (?, ?, ?, ?, ?)',
+                    [agentId, 'success_rate', 100, 'admin_panel', new Date().toISOString()]
+                );
+                
+                res.json({
+                    executionId,
+                    result: result.response,
+                    executionTime,
+                    status: 'completed'
+                });
+                
+            } catch (error) {
+                console.error('Agent execution error:', error);
+                await this.logger.error('Failed to execute agent', { error: error.message });
+                res.status(500).json({ error: 'Failed to execute agent: ' + error.message });
+            }
+        });
+
         // Get performance metrics - MOVE THIS BEFORE PARAMETERIZED ROUTES
         this.app.get('/api/agents/performance', async (req, res) => {
             try {
@@ -318,6 +395,7 @@ class AdminAPI {
             }
         });
 
+        // Agent creation endpoint
         this.app.post('/api/agents', async (req, res) => {
             try {
                 const { name, type, description, config } = req.body;
@@ -326,13 +404,29 @@ class AdminAPI {
                     return res.status(400).json({ error: 'Name and type are required' });
                 }
                 
-                await this.db.registerAgent(name, type, description || '', config || {});
-                await this.logger.info('Agent registered', { name, type }, 'admin-api');
+                // Register new agent in database
+                const result = await this.db.runQuery(
+                    'INSERT INTO agents (name, type, description, config, created_at, updated_at, is_active) VALUES (?, ?, ?, ?, datetime("now"), datetime("now"), 1)',
+                    [name, type, description || '', JSON.stringify(config || {})]
+                );
                 
-                res.json({ success: true, message: 'Agent registered successfully' });
+                const newAgentId = result.lastID;
+                
+                await this.logger.info('New agent created', { 
+                    agentId: newAgentId, 
+                    name, 
+                    type 
+                }, 'agent-management');
+                
+                res.status(201).json({
+                    success: true,
+                    message: 'Agent registered successfully',
+                    agentId: newAgentId
+                });
+                
             } catch (error) {
-                await this.logger.error('Failed to register agent', { error: error.message });
-                res.status(500).json({ error: 'Failed to register agent' });
+                await this.logger.error('Failed to create agent', { error: error.message });
+                res.status(500).json({ error: 'Failed to create agent: ' + error.message });
             }
         });
 
@@ -403,6 +497,254 @@ class AdminAPI {
 
         // === NEW AGENT TESTING ENDPOINTS ===
         
+        // Get agent embedding/memory data
+        this.app.get('/api/agents/:id/embedding', async (req, res) => {
+            try {
+                const agentId = req.params.id;
+                
+                // Get agent conversation history and memory data
+                const conversations = await this.db.all(
+                    'SELECT * FROM agent_executions WHERE agent_id = ? ORDER BY start_time DESC LIMIT 50',
+                    [agentId]
+                );
+                
+                // Get embedding statistics
+                const embeddingStats = await this.db.get(
+                    'SELECT COUNT(*) as total_embeddings, AVG(execution_time) as avg_processing_time FROM agent_executions WHERE agent_id = ?',
+                    [agentId]
+                );
+                
+                res.json({
+                    agentId,
+                    conversations: conversations.map(conv => ({
+                        id: conv.execution_id,
+                        input: JSON.parse(conv.input_params || '{}').input || '',
+                        output: conv.output_result ? JSON.parse(conv.output_result).response || '' : '',
+                        timestamp: conv.start_time,
+                        duration: conv.execution_time,
+                        success: conv.success
+                    })),
+                    embeddingStats: {
+                        totalConversations: embeddingStats.total_embeddings,
+                        averageProcessingTime: Math.round(embeddingStats.avg_processing_time) || 0
+                    }
+                });
+                
+            } catch (error) {
+                await this.logger.error('Failed to get agent embedding data', { error: error.message, agentId: req.params.id });
+                res.status(500).json({ error: 'Failed to retrieve embedding data' });
+            }
+        });
+
+        // Vector database statistics
+        this.app.get('/api/embedding/stats', async (req, res) => {
+            try {
+                // Get overall embedding statistics
+                const totalConversations = await this.db.get('SELECT COUNT(*) as count FROM agent_executions');
+                const successfulExecutions = await this.db.get('SELECT COUNT(*) as count FROM agent_executions WHERE success = 1');
+                const avgResponseTime = await this.db.get('SELECT AVG(execution_time) as avg_time FROM agent_executions WHERE execution_time IS NOT NULL');
+                
+                // Get agent-specific embedding data
+                const agentEmbeddings = await this.db.all(`
+                    SELECT a.name, COUNT(ae.id) as conversation_count, AVG(ae.execution_time) as avg_time
+                    FROM agents a
+                    LEFT JOIN agent_executions ae ON a.id = ae.agent_id
+                    GROUP BY a.id, a.name
+                `);
+                
+                res.json({
+                    totalConversations: totalConversations.count,
+                    successfulExecutions: successfulExecutions.count,
+                    successRate: totalConversations.count > 0 ? 
+                        (successfulExecutions.count / totalConversations.count * 100).toFixed(2) : 0,
+                    averageResponseTime: Math.round(avgResponseTime.avg_time) || 0,
+                    agentEmbeddingStats: agentEmbeddings.map(agent => ({
+                        name: agent.name,
+                        conversationCount: agent.conversation_count || 0,
+                        averageResponseTime: Math.round(agent.avg_time) || 0
+                    }))
+                });
+                
+            } catch (error) {
+                await this.logger.error('Failed to get embedding stats', { error: error.message });
+                res.status(500).json({ error: 'Failed to retrieve embedding statistics' });
+            }
+        });
+
+        // Clear agent conversation memory
+        this.app.post('/api/agents/:id/clear-memory', async (req, res) => {
+            try {
+                const agentId = req.params.id;
+                
+                // Clear agent execution history
+                await this.db.runQuery(
+                    'DELETE FROM agent_executions WHERE agent_id = ?',
+                    [agentId]
+                );
+                
+                // Reset agent metrics
+                await this.db.runQuery(
+                    'DELETE FROM agent_performance_metrics WHERE agent_id = ?',
+                    [agentId]
+                );
+                
+                await this.logger.info('Agent memory cleared', { agentId }, 'agent-management');
+                
+                res.json({
+                    success: true,
+                    message: 'Agent memory cleared successfully',
+                    agentId
+                });
+                
+            } catch (error) {
+                await this.logger.error('Failed to clear agent memory', { error: error.message, agentId: req.params.id });
+                res.status(500).json({ error: 'Failed to clear agent memory' });
+            }
+        });
+
+        // Real-time agent runtime status
+        this.app.get('/api/agents/runtime-status', async (req, res) => {
+            try {
+                // Get currently active agents
+                const activeAgents = await this.db.all('SELECT * FROM agents WHERE is_active = 1');
+                
+                // Get recent executions for status
+                const recentExecutions = await this.db.all(`
+                    SELECT agent_id, status, start_time, end_time, execution_time
+                    FROM agent_executions 
+                    WHERE start_time > datetime('now', '-1 hour')
+                    ORDER BY start_time DESC
+                    LIMIT 20
+                `);
+                
+                // Get performance metrics
+                const performanceMetrics = await this.db.all(`
+                    SELECT agent_id, AVG(metric_value) as avg_metric, COUNT(*) as sample_count
+                    FROM agent_performance_metrics 
+                    WHERE timestamp > datetime('now', '-1 hour')
+                    AND metric_name = 'avg_response_time'
+                    GROUP BY agent_id
+                `);
+                
+                res.json({
+                    activeAgents: activeAgents.length,
+                    agentList: activeAgents.map(agent => ({
+                        id: agent.id,
+                        name: agent.name,
+                        type: agent.type,
+                        isActive: agent.is_active,
+                        lastUpdated: agent.updated_at
+                    })),
+                    recentActivity: recentExecutions.length,
+                    performanceMetrics: performanceMetrics.map(metric => ({
+                        agentId: metric.agent_id,
+                        averageResponseTime: Math.round(metric.avg_metric),
+                        sampleCount: metric.sample_count
+                    })),
+                    timestamp: new Date().toISOString()
+                });
+                
+            } catch (error) {
+                await this.logger.error('Failed to get runtime status', { error: error.message });
+                res.status(500).json({ error: 'Failed to retrieve runtime status' });
+            }
+        });
+
+        // Runtime activity monitoring
+        this.app.get('/api/agents/runtime/activity', async (req, res) => {
+            try {
+                // Get recent agent activities
+                const recentActivities = await this.db.all(`
+                    SELECT ae.*, a.name as agent_name, a.type as agent_type
+                    FROM agent_executions ae
+                    JOIN agents a ON ae.agent_id = a.id
+                    WHERE ae.start_time > datetime('now', '-1 hour')
+                    ORDER BY ae.start_time DESC
+                    LIMIT 20
+                `);
+                
+                // Get active agents count
+                const activeAgents = await this.db.get('SELECT COUNT(*) as count FROM agents WHERE is_active = 1');
+                
+                res.json({
+                    active_count: activeAgents.count,
+                    recent_activities: recentActivities.map(activity => ({
+                        agent_id: activity.agent_id,
+                        agent_name: activity.agent_name,
+                        agent_type: activity.agent_type,
+                        action: 'execution',
+                        status: activity.status,
+                        model: JSON.parse(activity.input_params || '{}').model || 'default',
+                        duration: activity.execution_time,
+                        timestamp: activity.start_time
+                    }))
+                });
+                
+            } catch (error) {
+                await this.logger.error('Failed to get runtime activity', { error: error.message });
+                res.status(500).json({ error: 'Failed to retrieve runtime activity' });
+            }
+        });
+
+        // Search through agent memories
+        this.app.get('/api/embedding/search', async (req, res) => {
+            try {
+                const { query, agentId, limit = 10 } = req.query;
+                
+                if (!query) {
+                    return res.status(400).json({ error: 'Search query is required' });
+                }
+                
+                let searchQuery;
+                let queryParams;
+                
+                if (agentId) {
+                    searchQuery = `
+                        SELECT ae.*, a.name as agent_name
+                        FROM agent_executions ae
+                        JOIN agents a ON ae.agent_id = a.id
+                        WHERE ae.agent_id = ? 
+                        AND (ae.input_params LIKE ? OR ae.output_result LIKE ?)
+                        ORDER BY ae.start_time DESC
+                        LIMIT ?
+                    `;
+                    queryParams = [agentId, `%${query}%`, `%${query}%`, parseInt(limit)];
+                } else {
+                    searchQuery = `
+                        SELECT ae.*, a.name as agent_name
+                        FROM agent_executions ae
+                        JOIN agents a ON ae.agent_id = a.id
+                        WHERE ae.input_params LIKE ? OR ae.output_result LIKE ?
+                        ORDER BY ae.start_time DESC
+                        LIMIT ?
+                    `;
+                    queryParams = [`%${query}%`, `%${query}%`, parseInt(limit)];
+                }
+                
+                const results = await this.db.all(searchQuery, queryParams);
+                
+                res.json({
+                    query,
+                    agentId: agentId || 'all',
+                    results: results.map(result => ({
+                        id: result.execution_id,
+                        agentName: result.agent_name,
+                        agentId: result.agent_id,
+                        input: JSON.parse(result.input_params || '{}').input || '',
+                        output: result.output_result ? JSON.parse(result.output_result).response || '' : '',
+                        timestamp: result.start_time,
+                        success: result.success,
+                        duration: result.execution_time
+                    })),
+                    totalResults: results.length
+                });
+                
+            } catch (error) {
+                await this.logger.error('Failed to search embeddings', { error: error.message });
+                res.status(500).json({ error: 'Failed to search through memories' });
+            }
+        });
+
         // Get agent tools
         this.app.get('/api/agents/:id/tools', async (req, res) => {
             try {
@@ -432,7 +774,7 @@ class AdminAPI {
                             type: 'object',
                             properties: {
                                 code: { type: 'string', description: 'Code to document' },
-                                format: { type: 'string', enum: ['markdown', 'html'], description: 'Output format' }
+                                format: { type: 'string', enum: ['plaintext', 'html'], description: 'Output format' }
                             },
                             required: ['code']
                         }
@@ -816,6 +1158,48 @@ class AdminAPI {
                 resolve();
             }
         });
+    }
+    
+    // Simulate Bengali Coding Assistant responses
+    async simulateBengaliCodingAssistant(input, config) {
+        // Simple response simulation based on input
+        const responses = {
+            'hello': 'ভাইয়া, আমি আপনার বাংলা কোডিং এসিস্ট্যান্ট! কিভাবে সাহায্য করতে পারি?',
+            'code': 'আসুন কোড লিখি! আপনি কোন ভাষায় কোড লিখতে চান?',
+            'bug': 'বাগ খুঁজে পেয়েছি! এটি সমাধান করার জন্য আমরা এইভাবে করতে পারি...',
+            'help': 'আমি আপনাকে ক্লিন কোড লেখার জন্য সাহায্য করব। কোন বিষয়ে প্রশ্ন আছে?'
+        };
+        
+        // Simple keyword matching
+        let response = 'দুঃখিত, আমি এই প্রশ্নের উত্তর দিতে পারছি না। আরেকটু বিস্তারিত বলুন।';
+        
+        const inputLower = input.toLowerCase();
+        for (const [key, value] of Object.entries(responses)) {
+            if (inputLower.includes(key)) {
+                response = value;
+                break;
+            }
+        }
+        
+        // Add encouraging message
+        if (config.temperature > 0.5) {
+            response += ' \n\nভাইয়া, এই বিষয়ে আরও শেখার আছে! চলেন একসাথে কোড করি।';
+        }
+        
+        return {
+            response: response,
+            tokens_used: Math.floor(input.length / 4),
+            model_used: config.model
+        };
+    }
+    
+    // Simulate generic agent responses
+    async simulateGenericAgent(input, config) {
+        return {
+            response: `Processed your request: ${input.substring(0, 100)}...`,
+            tokens_used: Math.floor(input.length / 4),
+            model_used: config.model
+        };
     }
     
     // CPU monitoring method

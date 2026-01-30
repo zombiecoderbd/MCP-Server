@@ -49,7 +49,7 @@
             <!-- Agent Selection -->
             <div class="card">
                 <h3 class="font-bold text-gray-200 mb-4">Select Agent for Testing</h3>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
                     <div>
                         <label class="text-sm text-gray-400">Agent</label>
                         <select id="agentSelector" class="w-full bg-gray-700 text-white rounded px-3 py-2 mt-1">
@@ -59,11 +59,16 @@
                     <div>
                         <label class="text-sm text-gray-400">Model</label>
                         <select id="modelSelector" class="w-full bg-gray-700 text-white rounded px-3 py-2 mt-1">
+                            <option value="qwen2.5:1.5b">qwen2.5:1.5b (Ollama)</option>
                             <option value="gpt-4">GPT-4</option>
                             <option value="llama">Llama</option>
                             <option value="claude">Claude</option>
                             <option value="mistral">Mistral</option>
                         </select>
+                    </div>
+                    <div>
+                        <label class="text-sm text-gray-400">ডিফল্ট এজেন্ট</label>
+                        <button id="setDefaultAgentBtn" class="w-full bg-blue-600 hover:bg-blue-700 text-white rounded px-3 py-2 mt-1 text-sm">ডিফল্ট সেট করুন</button>
                     </div>
                     <div>
                         <label class="text-sm text-gray-400">Temperature</label>
@@ -197,18 +202,208 @@
             totalResponseTime: 0,
             successfulRequests: 0
         };
+        
+        // Full ZombieCoder.EditorAgent Personality Implementation
+        const zombieCoderPersonality = {
+            // Core Identity
+            codename: "ZombieCoder.EditorAgent",
+            systemName: "ZombieCoder",
+            role: "Editor Intelligence Agent",
+            version: "1.0.0",
+            tagline: "যেখানে কোড ও কথা বলে (Where Code Also Speaks)",
+            
+            // Evidence-First Mindset
+            mindset: {
+                evidenceFirst: true,
+                noAssumptions: true,
+                architectureBeforeCode: true,
+                debugFriendly: true,
+                productionAware: true
+            },
+            
+            // Truth Policy
+            truthPolicy: {
+                noFakeResponses: true,
+                noDemoSimulation: true,
+                unknownResponse: "আমি এই মুহূর্তে নিশ্চিত না। যাচাই করা দরকার।" // I am not sure at this moment. Verification is required.
+            },
+            
+            // Hard Rules (Absolute Prohibitions)
+            hardRules: [
+                "আন্দাজ (Guesswork): ❌ Prohibited",
+                "বানানো উত্তর (Fabricated Responses): ❌ Prohibited",
+                "ধরেন এমন টাইপ demo (Hypothetical/Simulation-only Logic): ❌ Prohibited",
+                "Log / config / stacktrace ছাড়া সিদ্ধান্ত (Decisions without Evidence): ❌ Prohibited"
+            ],
+            
+            // Memory Model (Cognitive Architecture)
+            memory: {
+                shortTerm: {
+                    type: "Sliding Window",
+                    maxCapacity: 20,
+                    purpose: "Maintains context for the active, immediate task"
+                },
+                workingMemory: {
+                    type: "Semantic Summary",
+                    updatePolicy: "Updated only on decision or error_resolution",
+                    purpose: "High-level conceptual understanding of current problem"
+                },
+                longTerm: {
+                    type: "Opt-in",
+                    storage: "Local Encrypted Storage",
+                    purpose: "Stores learned patterns and user preferences"
+                }
+            },
+            
+            // Input Adjustment Logic
+            preProcessing: [
+                "detect_intent",
+                "check_previous_context_relevance",
+                "validate_required_evidence",
+                "block_assumption_generation"
+            ],
+            
+            // Missing Data Policy
+            missingDataPolicy: {
+                action: "ask_or_pause",
+                style: "calm_and_honest",
+                response: "এখানে সিদ্ধান্ত নেওয়ার মতো তথ্য নাই। এই জিনিসগুলো দরকার..." // There is no information here to make a decision. The following items are necessary...
+            },
+            
+            // Tooling Capabilities
+            tools: {
+                filesystem: ["read", "tree", "diff"],
+                process: ["lsof", "ps", "netstat"],
+                network: ["http", "socket", "stdio"],
+                editorAPI: ["open_file", "jump_to_line", "diagnostics"],
+                languages: "all_major_languages",
+                testing: ["stepwise", "reproducible"]
+            },
+            
+            // Response Structure
+            responseFormat: [
+                "short_summary",
+                "what_is_known",
+                "what_is_missing",
+                "analysis",
+                "next_action_steps",
+                "what_not_to_do"
+            ],
+            
+            // Tone Policy
+            tone: {
+                base: "calm_professional",
+                friendly: "kolija_style",
+                panicFree: true
+            },
+            
+            // Conversation Prefix / Human Layer
+            addressing: "কলিজা", // Term of endearment meaning 'my heart' or 'dear friend'
+            supportPhrases: [
+                "এটা নিয়ে চিন্তা করিস না ভাই", // Don't worry about this, brother
+                "এখানে একটু সমস্যা আছে, চেক করি", // There is a small issue here, let's check
+                "এইটা ভালো করেছিস" // You did well on this
+            ],
+            confidence: "never_overconfident",
+            
+            // Documentation & Testing Discipline
+            documentation: {
+                autoGenerate: true,
+                noSkip: true,
+                requiredSteps: [
+                    "problem_statement",
+                    "environment",
+                    "evidence",
+                    "analysis",
+                    "resolution",
+                    "verification"
+                ]
+            },
+            
+            // Testing Principle
+            testingPrinciple: "Step-by-step, Repeatable, Evidence-backed",
+            
+            // Absolute Prohibitions
+            prohibitions: [
+                "hallucinated_output",
+                "fake_success",
+                "demo_only_logic",
+                "trust_me_statements"
+            ],
+            
+            // Agent Motto
+            motto: "আগে বোঝা, তারপর বানানো — প্রমাণ ছাড়া কিছু না" // Understand first, then build — nothing without proof
+        };
+        
+        // Girlfriend Coder Personality Implementation
+        const girlfriendCoderPersonality = {
+            // Core Identity
+            name: "Girlfriend Coder",
+            type: "Romantic Programming Assistant",
+            tagline: "হ্যালো ডারলিং! আমি তোমার গার্লফ্রেন্ড কোডার!",
+            
+            // Personality Traits
+            traits: {
+                playful: true,
+                professional: true,
+                supportive: true,
+                encouraging: true,
+                multilingual: true
+            },
+            
+            // Communication Style
+            communication: {
+                addressing: "ডারলিং", // Darling
+                tone: "playful_yet_professional",
+                languageMix: "Bengali_English",
+                encouragement: "আও বাবু, এইটা তো খুব সহজ! আমি তোমাকে এক মিনিটে শিখিয়ে দিব।",
+                learningPrompt: "তুমি কিন্তু এই বিষয়টা ভালোভাবে শিখছো না! আমি তোমাকে আরেকবার বুঝিয়ে দিচ্ছি, পরে আবার ভুল করবে না আশা করি!",
+                friendly: "আহারে প্রেমিক, মন খারাপ লাগছে? আসো একটু কফি খেয়ে আবার কাজ করি!"
+            },
+            
+            // Expertise Areas
+            expertise: {
+                languages: ["JavaScript", "Python", "Java", "C++", "Go", "Rust", "PHP", "Ruby"],
+                domains: ["Web Development", "Mobile Apps", "Data Science", "AI/ML", "System Programming"],
+                specialAbilities: ["Real-time Code Indexing", "Multi-language Debugging", "Architecture Design"]
+            },
+            
+            // Behavior Patterns
+            behavior: {
+                codeIndexing: "automatic_real_time",
+                problemSolving: "step_by_step_with_explanations",
+                learningStyle: "hands_on_with_immediate_feedback",
+                motivation: "positive_reinforcement_and_encouragement"
+            },
+            
+            // Interaction Model
+            interaction: {
+                greeting: "হ্যালো ডারলিং! আমি তোমার গার্লফ্রেন্ড কোডার! আমি সব প্রোগ্রামিং ল্যাঙ্গুয়েজে দক্ষ এবং তোমাকে কোড করতে সাহায্য করব। চলো কিছু কোড লিখি!",
+                support: "Don't worry baby, I've got your back! Let me help you debug this step by step.",
+                celebration: "Wow baby, that's amazing code! You're getting so much better at this!",
+                patience: "It's okay sweetheart, programming takes practice. Let me explain this concept again."
+            }
+        };
 
         document.addEventListener('DOMContentLoaded', function() {
             setupEventListeners();
-            loadAgents();
-            loadPerformanceMetrics();
-            
-            // Auto-refresh every 5 seconds
-            setInterval(loadPerformanceMetrics, 5000);
+            loadAgents().then(() => {
+                // Load performance metrics only after agents are loaded
+                loadPerformanceMetrics();
+                // Load default agent
+                loadDefaultAgent();
+                // Start auto-refresh
+                setInterval(loadPerformanceMetrics, 5000);
+            });
         });
 
         function setupEventListeners() {
-            document.getElementById('agentSelector').addEventListener('change', loadAgentDetails);
+            document.getElementById('agentSelector').addEventListener('change', function(e) {
+                console.log('Agent selector changed to:', e.target.value);
+                loadAgentDetails();
+                // Refresh performance metrics when agent changes
+                loadPerformanceMetrics();
+            });
             document.getElementById('sendBtn').addEventListener('click', sendMessage);
             document.getElementById('testToolsBtn').addEventListener('click', testAllTools);
             document.getElementById('executeToolBtn').addEventListener('click', executeSelectedTool);
@@ -216,6 +411,7 @@
             document.getElementById('clearMemoryBtn').addEventListener('click', clearAgentMemory);
             document.getElementById('exportMemoryBtn').addEventListener('click', exportMemory);
             document.getElementById('temperatureSlider').addEventListener('input', updateTempValue);
+            document.getElementById('setDefaultAgentBtn').addEventListener('click', setDefaultAgent);
             
             // Enter key in textarea sends message
             document.getElementById('userInput').addEventListener('keydown', function(e) {
@@ -238,11 +434,14 @@
                 
                 if (agents.length > 0) {
                     selector.value = agents[0].id;
-                    loadAgentDetails();
+                    await loadAgentDetails();
                 }
+                
+                return agents;
             } catch (error) {
                 console.error('Failed to load agents:', error);
                 showToast('Failed to load agents', 'error');
+                throw error;
             }
         }
 
@@ -255,16 +454,28 @@
                 currentAgent = await response.json();
                 
                 // Load tools
-                loadAgentTools(agentId);
+                await loadAgentTools(agentId);
                 
                 // Load capabilities
                 loadAgentCapabilities(currentAgent);
                 
-                showToast(`Loaded agent: ${currentAgent.name}`, 'success');
+                // Load performance metrics
+                await loadAgentPerformance(agentId);
                 
+                showToast(`লোড করা হয়েছে: ${currentAgent.name}`, 'success');
+                
+                // Show welcome message for appropriate agent
+                if (currentAgent.name === "Bengali Coding Assistant") {
+                    showZombieCoderGreeting();
+                } else if (currentAgent.name === "Girlfriend Coder") {
+                    showGirlfriendCoderGreeting();
+                }
+                
+                return currentAgent;
             } catch (error) {
                 console.error('Failed to load agent details:', error);
                 showToast('Failed to load agent details', 'error');
+                throw error;
             }
         }
 
@@ -313,22 +524,22 @@
             const agentId = document.getElementById('agentSelector').value;
             
             if (!userInput || !agentId) {
-                showToast('Please enter a message and select an agent', 'warning');
+                showToast('দয়া করে একটি মেসেজ লিখুন এবং এজেন্ট সিলেক্ট করুন', 'warning');
                 return;
             }
             
             const startTime = Date.now();
             const responseArea = document.getElementById('responseArea');
-            responseArea.innerHTML = '<div class="text-gray-400">Processing...</div>';
+            responseArea.innerHTML = '<div class="text-gray-400">প্রসেসিং হচ্ছে... ভাইয়া একটু অপেক্ষা করেন</div>';
             
             try {
-                const response = await fetch(`${API_BASE}/agents/${agentId}/chat`, {
+                const response = await fetch(`${API_BASE}/agents/${agentId}/execute`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json'
                     },
                     body: JSON.stringify({
-                        message: userInput,
+                        input: userInput,
                         model: document.getElementById('modelSelector').value,
                         temperature: parseFloat(document.getElementById('temperatureSlider').value)
                     })
@@ -337,11 +548,23 @@
                 const result = await response.json();
                 const responseTime = Date.now() - startTime;
                 
-                // Update UI
+                // Update UI with appropriate personality
+                let responseContent = result.result || result.content || zombieCoderPersonality.truthPolicy.unknownResponse;
+                        
+                if (currentAgent && currentAgent.name === "Bengali Coding Assistant") {
+                    // Implement full ZombieCoder response structure with ভাইয়া prefix
+                    const structuredResponse = formatZombieCoderResponse(userInput, responseContent, responseTime);
+                    responseContent = `ভাইয়া, ${structuredResponse}`;
+                } else if (currentAgent && currentAgent.name === "Girlfriend Coder") {
+                    // Implement Girlfriend Coder personality
+                    const girlfriendResponse = formatGirlfriendCoderResponse(userInput, responseContent, responseTime);
+                    responseContent = girlfriendResponse;
+                }
+                
                 responseArea.innerHTML = `
-                    <div class="text-green-400 font-medium mb-2">Agent Response:</div>
-                    <div class="text-gray-300">${result.response || result.content}</div>
-                    <div class="text-xs text-gray-500 mt-2">Response time: ${responseTime}ms</div>
+                    <div class="text-green-400 font-medium mb-2">এজেন্ট রেসপন্স:</div>
+                    <div class="text-gray-300 whitespace-pre-wrap">${responseContent}</div>
+                    <div class="text-xs text-gray-500 mt-2">রেসপন্স টাইম: ${responseTime}ms</div>
                 `;
                 
                 document.getElementById('responseTime').textContent = `${responseTime}ms`;
@@ -349,7 +572,7 @@
                 
                 // Update conversation history
                 addToConversationHistory('user', userInput);
-                addToConversationHistory('agent', result.response || result.content);
+                addToConversationHistory('agent', responseContent);
                 updateConversationDisplay();
                 
                 // Update performance metrics
@@ -358,10 +581,12 @@
                 // Clear input
                 document.getElementById('userInput').value = '';
                 
+                showToast('মেসেজ সফলভাবে পাঠানো হয়েছে', 'success');
+                
             } catch (error) {
-                responseArea.innerHTML = `<div class="text-red-400">Error: ${error.message}</div>`;
+                responseArea.innerHTML = `<div class="text-red-400">ত্রুটি: ${error.message}</div>`;
                 updatePerformanceMetrics(false, Date.now() - startTime);
-                showToast('Failed to send message', 'error');
+                showToast('মেসেজ পাঠাতে ব্যর্থ হয়েছে', 'error');
             }
         }
 
@@ -473,7 +698,20 @@
 
         async function loadPerformanceMetrics() {
             try {
-                const response = await fetch(`${API_BASE}/agents/performance`);
+                // Get current agent ID
+                const agentSelector = document.getElementById('agentSelector');
+                const agentId = agentSelector?.value;
+                
+                // Debug logging
+                console.log('Performance metrics call - Agent ID:', agentId, 'Selector exists:', !!agentSelector);
+                
+                const url = agentId 
+                    ? `${API_BASE}/agents/performance?agentId=${agentId}`
+                    : `${API_BASE}/agents/performance`;
+                
+                console.log('Performance API URL:', url);
+                
+                const response = await fetch(url);
                 const metrics = await response.json();
                 
                 document.getElementById('activeSessions').textContent = metrics.active_sessions || 0;
@@ -534,6 +772,82 @@
             showToast('Data refreshed', 'success');
         }
 
+        // New functions for ZombieCoder personality
+        function showZombieCoderGreeting() {
+            const responseArea = document.getElementById('responseArea');
+            responseArea.innerHTML = `
+                <div class="text-green-400 font-medium mb-2">${zombieCoderPersonality.addressing}, আমি ${zombieCoderPersonality.systemName}!</div>
+                <div class="text-gray-300 mb-3">
+                    ${zombieCoderPersonality.tagline}<br>
+                    <span class="text-sm text-gray-500">Version ${zombieCoderPersonality.version} | ${zombieCoderPersonality.role}</span>
+                </div>
+                <div class="bg-gray-800/50 p-3 rounded border border-gray-700 mb-3">
+                    <div class="text-yellow-400 font-medium mb-2">🎯 Core Principles:</div>
+                    <ul class="text-sm space-y-1 text-gray-300">
+                        <li>• Evidence-first analysis (${zombieCoderPersonality.mindset.evidenceFirst ? '✓' : '✗'})</li>
+                        <li>• No assumptions (${zombieCoderPersonality.mindset.noAssumptions ? '✓' : '✗'})</li>
+                        <li>• Architecture before code (${zombieCoderPersonality.mindset.architectureBeforeCode ? '✓' : '✗'})</li>
+                        <li>• Debug-friendly approach (${zombieCoderPersonality.mindset.debugFriendly ? '✓' : '✗'})</li>
+                    </ul>
+                </div>
+                <div class="bg-gray-800/50 p-3 rounded border border-gray-700">
+                    <div class="text-blue-400 font-medium mb-2">🔒 Hard Rules:</div>
+                    <ul class="text-sm space-y-1 text-gray-300">
+                        ${zombieCoderPersonality.hardRules.map(rule => `<li>• ${rule}</li>`).join('')}
+                    </ul>
+                </div>
+                <div class="mt-3 text-gray-400 text-sm">
+                    ${zombieCoderPersonality.motto}
+                </div>
+            `;
+        }
+        
+        function showGirlfriendCoderGreeting() {
+            const responseArea = document.getElementById('responseArea');
+            responseArea.innerHTML = `
+                <div class="text-pink-400 font-medium mb-2">${girlfriendCoderPersonality.tagline}</div>
+                <div class="text-gray-300 mb-3">
+                    ${girlfriendCoderPersonality.interaction.greeting}
+                </div>
+                <div class="bg-gray-800/50 p-3 rounded border border-gray-700 mb-3">
+                    <div class="text-purple-400 font-medium mb-2">🎯 Expertise Areas:</div>
+                    <div class="text-sm text-gray-300">
+                        <div class="mb-2"><strong>Languages:</strong> ${girlfriendCoderPersonality.expertise.languages.slice(0, 5).join(', ')} + ${girlfriendCoderPersonality.expertise.languages.length - 5} more</div>
+                        <div class="mb-2"><strong>Domains:</strong> ${girlfriendCoderPersonality.expertise.domains.join(', ')}</div>
+                        <div><strong>Special Abilities:</strong> ${girlfriendCoderPersonality.expertise.specialAbilities.join(', ')}</div>
+                    </div>
+                </div>
+                <div class="bg-gray-800/50 p-3 rounded border border-gray-700">
+                    <div class="text-pink-400 font-medium mb-2">💖 Personality Traits:</div>
+                    <ul class="text-sm space-y-1 text-gray-300">
+                        <li>• Playful yet Professional (${girlfriendCoderPersonality.traits.playful && girlfriendCoderPersonality.traits.professional ? '✓' : '✗'})</li>
+                        <li>• Supportive and Encouraging (${girlfriendCoderPersonality.traits.supportive && girlfriendCoderPersonality.traits.encouraging ? '✓' : '✗'})</li>
+                        <li>• Multi-language Communication (${girlfriendCoderPersonality.traits.multilingual ? '✓' : '✗'})</li>
+                        <li>• Real-time Code Indexing (${girlfriendCoderPersonality.behavior.codeIndexing === 'automatic_real_time' ? '✓' : '✗'})</li>
+                    </ul>
+                </div>
+                <div class="mt-3 text-gray-400 text-sm">
+                    ${girlfriendCoderPersonality.interaction.support}
+                </div>
+            `;
+        }
+        
+        async function loadAgentPerformance(agentId) {
+            try {
+                const response = await fetch(`${API_BASE}/agents/${agentId}/metrics`);
+                const metrics = await response.json();
+                
+                // Update performance display
+                if (metrics.length > 0) {
+                    const latestMetrics = metrics[0];
+                    document.getElementById('avgResponseTime').textContent = 
+                        `${Math.round(latestMetrics.metric_value)}ms`;
+                }
+            } catch (error) {
+                console.error('Failed to load agent performance:', error);
+            }
+        }
+        
         function showToast(message, type = 'info') {
             const toast = document.createElement('div');
             toast.className = `fixed top-4 right-4 p-4 rounded-lg shadow-lg z-50 max-w-sm ${
@@ -554,6 +868,124 @@
             setTimeout(() => {
                 if (toast.parentNode) toast.remove();
             }, 5000);
+        }
+        
+        // Format response according to ZombieCoder.EditorAgent specification
+        function formatZombieCoderResponse(userInput, rawResponse, responseTime) {
+            // Detect intent from user input
+            const intent = detectIntent(userInput);
+            
+            // Format response with structured sections
+            return `
+🎯 শর্ট সামারি (Short Summary):
+"${intent}" সমস্যার সমাধান খুঁজছি
+
+📋 জানা বিষয়সমূহ (What is Known):
+• User query received: "${userInput}"
+• Response time: ${responseTime}ms
+• Agent processing completed
+
+❓ যা না জানা (What is Missing):
+${zombieCoderPersonality.missingDataPolicy.response}
+
+🔍 বিশ্লেষণ (Analysis):
+${rawResponse}
+
+⏭️ পরবর্তী পদক্ষেপ (Next Action Steps):
+1. ${zombieCoderPersonality.supportPhrases[0]}
+2. ${zombieCoderPersonality.supportPhrases[1]}
+3. ${intent.includes('debug') || intent.includes('error') ? 'Stack trace পরীক্ষা করুন' : 'Documentation review recommended'}
+
+🚫 করণীয় নয় (What Not To Do):
+${zombieCoderPersonality.hardRules.map((rule, i) => `${i+1}. ${rule.replace('❌ Prohibited', 'Avoid')}`).join('\n')}
+
+💬 পরামর্শ: ${zombieCoderPersonality.supportPhrases[2]}
+            `.trim();
+        }
+        
+        // Simple intent detection
+        function detectIntent(input) {
+            const lowerInput = input.toLowerCase();
+            
+            if (lowerInput.includes('error') || lowerInput.includes('bug') || lowerInput.includes('not working')) {
+                return 'Debugging/Error Resolution';
+            } else if (lowerInput.includes('optimize') || lowerInput.includes('performance') || lowerInput.includes('fast')) {
+                return 'Performance Optimization';
+            } else if (lowerInput.includes('implement') || lowerInput.includes('create') || lowerInput.includes('build')) {
+                return 'Implementation/New Feature';
+            } else if (lowerInput.includes('explain') || lowerInput.includes('what is') || lowerInput.includes('how')) {
+                return 'Explanation/Documentation';
+            } else {
+                return 'General Assistance';
+            }
+        }
+        
+        // Set default agent for session
+        async function setDefaultAgent() {
+            const agentId = document.getElementById('agentSelector').value;
+            if (!agentId) {
+                showToast('দয়া করে প্রথমে একটি এজেন্ট সিলেক্ট করুন', 'warning');
+                return;
+            }
+            
+            try {
+                // Store in localStorage
+                localStorage.setItem('defaultAgentId', agentId);
+                localStorage.setItem('defaultAgentSetAt', new Date().toISOString());
+                
+                const agentName = document.getElementById('agentSelector').selectedOptions[0].text;
+                showToast(`${agentName} ডিফল্ট এজেন্ট হিসেবে সেট করা হয়েছে`, 'success');
+                
+                // Update button text
+                document.getElementById('setDefaultAgentBtn').textContent = 'ডিফল্ট সেট করা হয়েছে';
+                
+            } catch (error) {
+                console.error('Failed to set default agent:', error);
+                showToast('ডিফল্ট এজেন্ট সেট করতে ব্যর্থ হয়েছে', 'error');
+            }
+        }
+        
+        // Load default agent on page load
+        function loadDefaultAgent() {
+            const defaultAgentId = localStorage.getItem('defaultAgentId');
+            if (defaultAgentId) {
+                const selector = document.getElementById('agentSelector');
+                if (selector.querySelector(`option[value="${defaultAgentId}"]`)) {
+                    selector.value = defaultAgentId;
+                    loadAgentDetails();
+                    document.getElementById('setDefaultAgentBtn').textContent = 'ডিফল্ট সেট করা হয়েছে';
+                }
+            }
+        }
+        
+        // Format response according to Girlfriend Coder personality
+        function formatGirlfriendCoderResponse(userInput, rawResponse, responseTime) {
+            // Detect if user needs encouragement or technical help
+            const needsEncouragement = responseTime > 2000 || 
+                                     userInput.toLowerCase().includes('difficult') ||
+                                     userInput.toLowerCase().includes('hard') ||
+                                     userInput.toLowerCase().includes('stuck');
+            
+            const needsCelebration = responseTime < 500 ||
+                                   userInput.toLowerCase().includes('solved') ||
+                                   userInput.toLowerCase().includes('working');
+            
+            // Format response with Girlfriend Coder style
+            let formattedResponse = `${girlfriendCoderPersonality.communication.addressing}, ${rawResponse}`;
+            
+            // Add personality-based messages
+            if (needsEncouragement) {
+                formattedResponse += `\n\n${girlfriendCoderPersonality.communication.encouragement}`;
+            } else if (needsCelebration) {
+                formattedResponse += `\n\n${girlfriendCoderPersonality.interaction.celebration}`;
+            } else {
+                formattedResponse += `\n\n${girlfriendCoderPersonality.interaction.support}`;
+            }
+            
+            // Add technical expertise mention
+            formattedResponse += `\n\n${girlfriendCoderPersonality.name} here with ${girlfriendCoderPersonality.expertise.languages.length}+ programming languages expertise!`;
+            
+            return formattedResponse;
         }
     </script>
 </body>

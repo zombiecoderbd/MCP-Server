@@ -1,4 +1,5 @@
 const { ChatOpenAI } = require("@langchain/openai");
+const { ChatOllama } = require("@langchain/community/chat_models/ollama");
 const { StructuredTool } = require("@langchain/core/tools");
 const { AgentExecutor, createOpenAIAgent } = require("@langchain/core/agents");
 const Logger = require('../Logger');
@@ -74,19 +75,33 @@ class LangChainAgentManager {
     /**
      * Creates an LLM instance based on the configuration
      * @param {Object} modelConfig - Model configuration
-     * @returns {ChatOpenAI} LLM instance
+     * @returns {ChatOpenAI|ChatOllama} LLM instance
      */
     createLLMInstance(modelConfig) {
-        const config = {
-            modelName: modelConfig.model || "gpt-3.5-turbo",
-            temperature: modelConfig.temperature || 0.7,
-            apiKey: modelConfig.apiKey || process.env.OPENAI_API_KEY,
-            configuration: {
-                baseURL: modelConfig.baseURL || undefined
-            }
-        };
-
-        return new ChatOpenAI(config);
+        const model = modelConfig.model || "gpt-3.5-turbo";
+        
+        // Check if it's an Ollama model
+        if (model.includes('qwen') || model.includes('llama') || model.includes('mistral')) {
+            // Ollama model configuration
+            return new ChatOllama({
+                model: model,
+                temperature: modelConfig.temperature || 0.7,
+                baseUrl: modelConfig.baseURL || "http://localhost:11434",
+                keepAlive: "5m"
+            });
+        } else {
+            // OpenAI model configuration
+            const config = {
+                modelName: model,
+                temperature: modelConfig.temperature || 0.7,
+                apiKey: modelConfig.apiKey || process.env.OPENAI_API_KEY,
+                configuration: {
+                    baseURL: modelConfig.baseURL || undefined
+                }
+            };
+            
+            return new ChatOpenAI(config);
+        }
     }
 
     /**

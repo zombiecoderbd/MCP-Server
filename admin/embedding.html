@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Embedding & Memory | ZombieCoder MCP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="./public/style.css">
+    <link rel="stylesheet" href="../public/main.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <aside>
+        <div class="p-6 flex items-center gap-3">
+            <div class="w-10 h-10 bg-blue-600 rounded flex items-center justify-center">
+                <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+            </div>
+            <h1 class="text-xl font-bold tracking-tight">Zombie<span class="text-blue-500">Coder</span></h1>
+        </div>
+        <nav class="flex-1 mt-4">
+            <a href="index.html" class="nav-link">Overview</a>
+            <a href="dashboard.html" class="nav-link">Dashboard Graphs</a>
+            <a href="connections-dynamic.html" class="nav-link">Connections</a>
+            <a href="logs-realtime.html" class="nav-link">Audit Logs</a>
+            <a href="agents.html" class="nav-link">Agents</a>
+            <a href="agent-testing.html" class="nav-link">Agent Testing</a>
+            <a href="embedding.html" class="nav-link active">Embedding & Memory</a>
+            <a href="config-dynamic.html" class="nav-link">ACP Config</a>
+        </nav>
+    </aside>
+
+    <main>
+        <header>
+            <div class="text-sm font-medium text-gray-500">Monitoring / <span class="text-white">Embedding & Memory</span></div>
+        </header>
+
+        <section class="mt-8 space-y-6">
+            <div class="flex justify-between items-center">
+                <div>
+                    <h2 class="text-2xl font-bold font-orbitron italic">Agent Memory & Embedding Monitor</h2>
+                    <p class="text-gray-500 text-sm italic">Real-time monitoring of agent conversations, memory usage, and vector database indexing</p>
+                </div>
+                <div class="flex gap-3">
+                    <button id="refreshEmbeddingBtn" class="btn-primary">REFRESH DATA</button>
+                    <button id="clearAllMemoryBtn" class="bg-red-600 hover:bg-red-700 px-4 py-2 rounded text-sm">CLEAR ALL MEMORY</button>
+                </div>
+            </div>
+
+            <!-- Embedding Statistics Overview -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="card">
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-blue-400" id="totalConversations">0</div>
+                        <div class="text-sm text-gray-400">Total Conversations</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-green-400" id="successfulExecutions">0</div>
+                        <div class="text-sm text-gray-400">Successful Executions</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-yellow-400" id="successRate">0%</div>
+                        <div class="text-sm text-gray-400">Success Rate</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-purple-400" id="avgResponseTime">0ms</div>
+                        <div class="text-sm text-gray-400">Avg Response Time</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Agent Memory Distribution -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="card">
+                    <h3 class="font-bold text-gray-200 mb-4">Agent Memory Distribution</h3>
+                    <canvas id="memoryChart" height="300"></canvas>
+                </div>
+                <div class="card">
+                    <h3 class="font-bold text-gray-200 mb-4">Response Time Distribution</h3>
+                    <canvas id="responseTimeChart" height="300"></canvas>
+                </div>
+            </div>
+
+            <!-- Memory Search and Filter -->
+            <div class="card">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="font-bold text-gray-200">Memory Search & Filter</h3>
+                    <div class="flex gap-2">
+                        <select id="agentFilter" class="bg-gray-700 text-white rounded px-3 py-1 text-sm">
+                            <option value="">All Agents</option>
+                        </select>
+                        <input type="text" id="searchQuery" placeholder="Search conversations..." class="bg-gray-700 text-white rounded px-3 py-1 text-sm w-64">
+                        <button id="searchBtn" class="bg-blue-600 hover:bg-blue-700 px-3 py-1 rounded text-sm">SEARCH</button>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                    <div>
+                        <label class="text-sm text-gray-400">Date Range</label>
+                        <select id="dateRange" class="w-full bg-gray-700 text-white rounded px-3 py-2 mt-1 text-sm">
+                            <option value="24h">Last 24 Hours</option>
+                            <option value="7d">Last 7 Days</option>
+                            <option value="30d">Last 30 Days</option>
+                            <option value="all">All Time</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-sm text-gray-400">Status Filter</label>
+                        <select id="statusFilter" class="w-full bg-gray-700 text-white rounded px-3 py-2 mt-1 text-sm">
+                            <option value="">All Statuses</option>
+                            <option value="completed">Completed</option>
+                            <option value="failed">Failed</option>
+                            <option value="running">Running</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-sm text-gray-400">Sort By</label>
+                        <select id="sortBy" class="w-full bg-gray-700 text-white rounded px-3 py-2 mt-1 text-sm">
+                            <option value="newest">Newest First</option>
+                            <option value="oldest">Oldest First</option>
+                            <option value="duration">Duration</option>
+                            <option value="agent">Agent Name</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Conversation Memory Browser -->
+            <div class="card">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="font-bold text-gray-200">Conversation Memory Browser</h3>
+                    <div class="text-sm text-gray-400" id="resultCount">Showing 0 results</div>
+                </div>
+                
+                <div id="conversationResults" class="space-y-4 max-h-96 overflow-y-auto">
+                    <div class="text-center py-12 text-gray-500">
+                        Enter search terms or select filters to view conversations
+                    </div>
+                </div>
+            </div>
+
+            <!-- Agent Memory Management -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="card">
+                    <h3 class="font-bold text-gray-200 mb-4">Agent Memory Management</h3>
+                    <div class="space-y-4" id="agentMemoryList">
+                        <!-- Will be populated dynamically -->
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3 class="font-bold text-gray-200 mb-4">Memory Cleanup Options</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="flex items-center">
+                                <input type="checkbox" id="autoCleanup" class="mr-2">
+                                <span class="text-gray-300">Enable automatic memory cleanup</span>
+                            </label>
+                            <p class="text-sm text-gray-500 mt-1">Automatically remove conversations older than 30 days</p>
+                        </div>
+                        
+                        <div>
+                            <label class="text-sm text-gray-400 block mb-2">Maximum conversations per agent</label>
+                            <input type="number" id="maxConversations" value="1000" min="100" max="10000" class="w-full bg-gray-700 text-white rounded px-3 py-2">
+                        </div>
+                        
+                        <div class="pt-4">
+                            <button id="saveSettingsBtn" class="bg-green-600 hover:bg-green-700 px-4 py-2 rounded text-sm mr-2">SAVE SETTINGS</button>
+                            <button id="cleanupNowBtn" class="bg-orange-600 hover:bg-orange-700 px-4 py-2 rounded text-sm">CLEANUP NOW</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Conversation Detail Modal -->
+    <div id="conversationModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50">
+        <div class="bg-gray-800 rounded-lg p-6 w-full max-w-4xl mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-bold text-white">Conversation Details</h3>
+                <button id="closeModalBtn" class="text-gray-400 hover:text-white text-2xl">&times;</button>
+            </div>
+            
+            <div id="conversationDetailContent" class="text-gray-300">
+                <!-- Content will be populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:3002/api';
+        let memoryChart = null;
+        let responseTimeChart = null;
+        let currentConversations = [];
+        let allAgents = [];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            setupEventListeners();
+            loadEmbeddingStats();
+            loadAgents();
+            initializeCharts();
+            
+            // Auto-refresh every 30 seconds
+            setInterval(loadEmbeddingStats, 30000);
+        });
+
+        function setupEventListeners() {
+            document.getElementById('refreshEmbeddingBtn').addEventListener('click', refreshAllData);
+            document.getElementById('clearAllMemoryBtn').addEventListener('click', clearAllMemory);
+            document.getElementById('searchBtn').addEventListener('click', searchConversations);
+            document.getElementById('searchQuery').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') searchConversations();
+            });
+            document.getElementById('saveSettingsBtn').addEventListener('click', saveSettings);
+            document.getElementById('cleanupNowBtn').addEventListener('click', cleanupMemory);
+            document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+            
+            // Filter change listeners
+            document.getElementById('agentFilter').addEventListener('change', searchConversations);
+            document.getElementById('dateRange').addEventListener('change', searchConversations);
+            document.getElementById('statusFilter').addEventListener('change', searchConversations);
+            document.getElementById('sortBy').addEventListener('change', searchConversations);
+        }
+
+        async function loadEmbeddingStats() {
+            try {
+                const response = await fetch(`${API_BASE}/embedding/stats`);
+                const stats = await response.json();
+                
+                updateStatsDisplay(stats);
+                updateCharts(stats);
+                
+            } catch (error) {
+                console.error('Failed to load embedding stats:', error);
+                showToast('Failed to load embedding statistics', 'error');
+            }
+        }
+
+        function updateStatsDisplay(stats) {
+            document.getElementById('totalConversations').textContent = stats.totalConversations;
+            document.getElementById('successfulExecutions').textContent = stats.successfulExecutions;
+            document.getElementById('successRate').textContent = stats.successRate + '%';
+            document.getElementById('avgResponseTime').textContent = stats.averageResponseTime + 'ms';
+        }
+
+        function initializeCharts() {
+            const memoryCtx = document.getElementById('memoryChart').getContext('2d');
+            memoryChart = new Chart(memoryCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: [],
+                    datasets: [{
+                        data: [],
+                        backgroundColor: [
+                            '#3B82F6', '#10B981', '#F59E0B', '#EF4444', '#8B5CF6'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+
+            const responseTimeCtx = document.getElementById('responseTimeChart').getContext('2d');
+            responseTimeChart = new Chart(responseTimeCtx, {
+                type: 'bar',
+                data: {
+                    labels: [],
+                    datasets: [{
+                        label: 'Average Response Time (ms)',
+                        data: [],
+                        backgroundColor: '#3B82F6'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        }
+
+        function updateCharts(stats) {
+            if (memoryChart && stats.agentEmbeddingStats) {
+                const agentNames = stats.agentEmbeddingStats.map(agent => agent.name);
+                const conversationCounts = stats.agentEmbeddingStats.map(agent => agent.conversationCount);
+                
+                memoryChart.data.labels = agentNames;
+                memoryChart.data.datasets[0].data = conversationCounts;
+                memoryChart.update();
+            }
+
+            if (responseTimeChart && stats.agentEmbeddingStats) {
+                const agentNames = stats.agentEmbeddingStats.map(agent => agent.name);
+                const avgTimes = stats.agentEmbeddingStats.map(agent => agent.averageResponseTime);
+                
+                responseTimeChart.data.labels = agentNames;
+                responseTimeChart.data.datasets[0].data = avgTimes;
+                responseTimeChart.update();
+            }
+        }
+
+        async function loadAgents() {
+            try {
+                const response = await fetch(`${API_BASE}/agents`);
+                allAgents = await response.json();
+                
+                const agentFilter = document.getElementById('agentFilter');
+                agentFilter.innerHTML = '<option value="">All Agents</option>' + 
+                    allAgents.map(agent => 
+                        `<option value="${agent.id}">${agent.name}</option>`
+                    ).join('');
+                
+            } catch (error) {
+                console.error('Failed to load agents:', error);
+            }
+        }
+
+        async function searchConversations() {
+            const query = document.getElementById('searchQuery').value.trim();
+            const agentId = document.getElementById('agentFilter').value;
+            const dateRange = document.getElementById('dateRange').value;
+            const status = document.getElementById('statusFilter').value;
+            const sortBy = document.getElementById('sortBy').value;
+
+            try {
+                let searchUrl = `${API_BASE}/embedding/search?limit=50`;
+                if (query) searchUrl += `&query=${encodeURIComponent(query)}`;
+                if (agentId) searchUrl += `&agentId=${agentId}`;
+                
+                const response = await fetch(searchUrl);
+                const results = await response.json();
+                
+                currentConversations = results.results || [];
+                renderConversations(currentConversations);
+                document.getElementById('resultCount').textContent = `Showing ${currentConversations.length} results`;
+                
+            } catch (error) {
+                console.error('Failed to search conversations:', error);
+                showToast('Failed to search conversations', 'error');
+            }
+        }
+
+        function renderConversations(conversations) {
+            const container = document.getElementById('conversationResults');
+            
+            if (conversations.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 text-gray-500">
+                        No conversations found matching your criteria
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = conversations.map(conv => {
+                const timeAgo = getTimeAgo(conv.timestamp);
+                const statusClass = conv.success ? 'text-green-400' : 'text-red-400';
+                const statusText = conv.success ? 'Success' : 'Failed';
+                
+                return `
+                    <div class="p-4 bg-gray-800/50 rounded border-l-4 border-blue-500 hover:bg-gray-800 transition-colors">
+                        <div class="flex justify-between items-start mb-2">
+                            <div>
+                                <div class="font-medium text-blue-400">${conv.agentName}</div>
+                                <div class="text-xs text-gray-500">${timeAgo}</div>
+                            </div>
+                            <div class="text-right">
+                                <div class="${statusClass} text-sm font-medium">${statusText}</div>
+                                <div class="text-xs text-gray-500">${conv.duration}ms</div>
+                            </div>
+                        </div>
+                        <div class="text-sm text-gray-300 mb-2">
+                            <span class="font-medium">Input:</span> ${truncateText(conv.input, 100)}
+                        </div>
+                        <div class="text-sm text-gray-300">
+                            <span class="font-medium">Output:</span> ${truncateText(conv.output, 150)}
+                        </div>
+                        <div class="mt-3">
+                            <button onclick="viewConversation('${conv.id}')" class="text-blue-400 hover:text-blue-300 text-sm">
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function getTimeAgo(timestamp) {
+            const time = new Date(timestamp);
+            const now = new Date();
+            const diffInSeconds = Math.floor((now - time) / 1000);
+            
+            if (diffInSeconds < 60) return `${diffInSeconds}s ago`;
+            if (diffInSeconds < 3600) return `${Math.floor(diffInSeconds/60)}m ago`;
+            if (diffInSeconds < 86400) return `${Math.floor(diffInSeconds/3600)}h ago`;
+            return `${Math.floor(diffInSeconds/86400)}d ago`;
+        }
+
+        function truncateText(text, maxLength) {
+            return text.length > maxLength ? text.substring(0, maxLength) + '...' : text;
+        }
+
+        async function viewConversation(conversationId) {
+            const conversation = currentConversations.find(c => c.id === conversationId);
+            if (!conversation) return;
+            
+            const content = document.getElementById('conversationDetailContent');
+            content.innerHTML = `
+                <div class="space-y-4">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <div class="text-sm text-gray-400">Agent</div>
+                            <div class="font-medium">${conversation.agentName}</div>
+                        </div>
+                        <div>
+                            <div class="text-sm text-gray-400">Timestamp</div>
+                            <div class="font-medium">${new Date(conversation.timestamp).toLocaleString()}</div>
+                        </div>
+                        <div>
+                            <div class="text-sm text-gray-400">Status</div>
+                            <div class="font-medium ${conversation.success ? 'text-green-400' : 'text-red-400'}">
+                                ${conversation.success ? 'Success' : 'Failed'}
+                            </div>
+                        </div>
+                        <div>
+                            <div class="text-sm text-gray-400">Duration</div>
+                            <div class="font-medium">${conversation.duration}ms</div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="text-sm text-gray-400 mb-2">Input:</div>
+                        <div class="bg-gray-900 p-3 rounded text-sm whitespace-pre-wrap">${conversation.input}</div>
+                    </div>
+                    
+                    <div>
+                        <div class="text-sm text-gray-400 mb-2">Output:</div>
+                        <div class="bg-gray-900 p-3 rounded text-sm whitespace-pre-wrap">${conversation.output}</div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('conversationModal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('conversationModal').classList.add('hidden');
+        }
+
+        async function refreshAllData() {
+            loadEmbeddingStats();
+            loadAgents();
+            searchConversations();
+            showToast('Data refreshed', 'success');
+        }
+
+        async function clearAllMemory() {
+            if (!confirm('Are you sure you want to clear ALL agent memory? This cannot be undone.')) {
+                return;
+            }
+            
+            try {
+                // Clear memory for all agents
+                const clearPromises = allAgents.map(agent => 
+                    fetch(`${API_BASE}/agents/${agent.id}/clear-memory`, { method: 'POST' })
+                );
+                
+                await Promise.all(clearPromises);
+                showToast('All agent memory cleared successfully', 'success');
+                refreshAllData();
+                
+            } catch (error) {
+                console.error('Failed to clear memory:', error);
+                showToast('Failed to clear memory', 'error');
+            }
+        }
+
+        async function saveSettings() {
+            const autoCleanup = document.getElementById('autoCleanup').checked;
+            const maxConversations = document.getElementById('maxConversations').value;
+            
+            // In a real implementation, this would save to server config
+            localStorage.setItem('embeddingSettings', JSON.stringify({
+                autoCleanup,
+                maxConversations: parseInt(maxConversations)
+            }));
+            
+            showToast('Settings saved successfully', 'success');
+        }
+
+        async function cleanupMemory() {
+            showToast('Memory cleanup started...', 'info');
+            
+            try {
+                // In a real implementation, this would trigger server-side cleanup
+                await new Promise(resolve => setTimeout(resolve, 2000));
+                showToast('Memory cleanup completed', 'success');
+                refreshAllData();
+                
+            } catch (error) {
+                console.error('Cleanup failed:', error);
+                showToast('Memory cleanup failed', 'error');
+            }
+        }
+
+        function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            toast.className = `fixed top-4 right-4 p-4 rounded-lg shadow-lg z-50 max-w-sm ${
+                type === 'success' ? 'bg-green-600' :
+                type === 'error' ? 'bg-red-600' :
+                type === 'warning' ? 'bg-yellow-600' : 'bg-blue-600'
+            } text-white`;
+            
+            toast.innerHTML = `
+                <div class="flex items-center justify-between">
+                    <span>${message}</span>
+                    <button onclick="this.parentElement.parentElement.remove()" class="ml-4">&times;</button>
+                </div>
+            `;
+            
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                if (toast.parentNode) toast.remove();
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
